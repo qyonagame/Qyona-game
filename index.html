@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>QYONA Cosmic Frontier — 2.5D</title>
+  <title>QYONA Cosmic Frontier</title>
   <style>
     * {
       box-sizing: border-box;
@@ -16,7 +16,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #040110;
+      background: #050212;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: #f8fafc;
       touch-action: none;
@@ -47,24 +47,24 @@
       flex-wrap: wrap;
     }
     .pill {
-      background: rgba(14, 6, 34, 0.78);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(192, 132, 252, 0.45);
-      border-radius: 14px;
+      background: rgba(16, 7, 38, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      border-radius: 13px;
       padding: 8px 13px;
       font-size: 14px;
       font-weight: 800;
       display: flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
     .pill.energy {
-      border-color: rgba(244, 114, 182, 0.65);
+      border-color: rgba(244, 114, 182, 0.75);
       color: #fbcfe8;
     }
     .pill.best {
-      border-color: rgba(251, 191, 36, 0.55);
+      border-color: rgba(251, 191, 36, 0.65);
       color: #fde68a;
     }
     #controls {
@@ -94,13 +94,13 @@
     .pad-btn {
       width: 60px;
       height: 60px;
-      border-radius: 17px;
-      border: 1px solid rgba(192, 132, 252, 0.52);
-      background: rgba(20, 8, 52, 0.84);
-      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      border: 1px solid rgba(192, 132, 252, 0.6);
+      background: rgba(25, 10, 58, 0.88);
+      backdrop-filter: blur(8px);
       font-size: 20px;
       font-weight: 800;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
     }
     .pad-btn:active, .pad-btn.active {
       background: #7e22ce;
@@ -109,16 +109,16 @@
     #jumpBtn {
       pointer-events: auto;
       touch-action: none;
-      min-width: 134px;
+      min-width: 132px;
       height: 60px;
-      padding: 0 22px;
-      border-radius: 17px;
+      padding: 0 20px;
+      border-radius: 16px;
       border: 1px solid #f472b6;
       background: linear-gradient(135deg, #7e22ce, #db2777);
       font-size: 15px;
       font-weight: 800;
-      letter-spacing: 0.6px;
-      box-shadow: 0 10px 26px rgba(219, 39, 119, 0.45);
+      letter-spacing: 0.4px;
+      box-shadow: 0 8px 24px rgba(219, 39, 119, 0.45);
     }
     #jumpBtn:active, #jumpBtn.active {
       background: linear-gradient(135deg, #9333ea, #ec4899);
@@ -130,11 +130,11 @@
       left: 50%;
       transform: translateX(-50%);
       font-size: 12px;
-      color: rgba(248, 250, 252, 0.84);
-      background: rgba(12, 4, 30, 0.68);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(244, 114, 182, 0.3);
-      padding: 5px 13px;
+      color: rgba(248, 250, 252, 0.85);
+      background: rgba(14, 5, 32, 0.72);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      padding: 5px 12px;
       border-radius: 999px;
       white-space: nowrap;
       pointer-events: none;
@@ -147,19 +147,19 @@
       display: none;
       align-items: center;
       justify-content: center;
-      background: rgba(4, 1, 14, 0.82);
-      backdrop-filter: blur(8px);
+      background: rgba(5, 2, 16, 0.84);
+      backdrop-filter: blur(6px);
       padding: 18px;
     }
     .modal-card {
       width: 100%;
       max-width: 350px;
-      background: linear-gradient(180deg, rgba(31, 12, 68, 0.96), rgba(13, 5, 32, 0.98));
-      border: 1px solid rgba(244, 114, 182, 0.6);
-      border-radius: 24px;
+      background: linear-gradient(180deg, #1b0b3d, #100626);
+      border: 1px solid rgba(244, 114, 182, 0.65);
+      border-radius: 22px;
       padding: 24px 20px;
       text-align: center;
-      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
     }
     .modal-card h2 {
       font-size: 22px;
@@ -170,7 +170,7 @@
       font-size: 14px;
       color: #e2e8f0;
       margin-bottom: 18px;
-      line-height: 1.7;
+      line-height: 1.65;
     }
     .stats-line b {
       color: #fff;
@@ -178,12 +178,12 @@
     #restartBtn {
       width: 100%;
       padding: 14px;
-      border-radius: 15px;
+      border-radius: 14px;
       border: 1px solid #f472b6;
       background: linear-gradient(135deg, #7e22ce, #db2777);
       font-size: 15px;
       font-weight: 800;
-      box-shadow: 0 10px 24px rgba(219, 39, 119, 0.42);
+      box-shadow: 0 8px 22px rgba(219, 39, 119, 0.4);
     }
     #restartBtn:active {
       transform: scale(0.98);
@@ -203,25 +203,25 @@
     </div>
   </div>
 
-  <div id="hint">Swipe / ◀ ▶ — Lanes • Tap / Jump — Jump (×2)</div>
+  <div id="hint">Свайп / ◀ ▶ — линии • Тап / «Прыжок» — прыжок (×2)</div>
 
   <div id="controls">
     <div class="move-pad">
-      <button id="leftBtn" class="pad-btn" type="button" aria-label="Move Left">◀</button>
-      <button id="rightBtn" class="pad-btn" type="button" aria-label="Move Right">▶</button>
+      <button id="leftBtn" class="pad-btn" type="button" aria-label="Влево">◀</button>
+      <button id="rightBtn" class="pad-btn" type="button" aria-label="Вправо">▶</button>
     </div>
-    <button id="jumpBtn" type="button">JUMP</button>
+    <button id="jumpBtn" type="button">ПРЫЖОК</button>
   </div>
 
   <div id="gameOverModal">
     <div class="modal-card">
-      <h2>Barrier Hit!</h2>
+      <h2>Столкновение!</h2>
       <div class="stats-line">
-        Score: <b id="finalScore">0</b><br />
-        Run Crystals: <b id="runEnergy">0</b><br />
-        Best: <b id="finalBest">0</b> • Total Energy: <b id="totalEnergy">0</b>
+        Очки: <b id="finalScore">0</b><br />
+        Кристаллов за забег: <b id="runEnergy">0</b><br />
+        Рекорд: <b id="finalBest">0</b> • Всего энергии: <b id="totalEnergy">0</b>
       </div>
-      <button id="restartBtn" type="button">Run Again</button>
+      <button id="restartBtn" type="button">Снова в путь</button>
     </div>
   </div>
 
@@ -238,8 +238,8 @@
     const finalBestEl = document.getElementById("finalBest");
     const totalEnergyEl = document.getElementById("totalEnergy");
 
-    const STORAGE_BEST = "qyona_25d_best_v1";
-    const STORAGE_ENERGY = "qyona_25d_energy_v1";
+    const STORAGE_BEST = "qyona_cosmic_best_v3";
+    const STORAGE_ENERGY = "qyona_cosmic_energy_v3";
 
     let bestScore = Number(localStorage.getItem(STORAGE_BEST) || 0) || 0;
     let totalEnergy = Number(localStorage.getItem(STORAGE_ENERGY) || 0) || 0;
@@ -259,15 +259,15 @@
       vLift: 0,
       jumps: 0,
       maxJumps: 2,
-      runCycle: 0
+      runPhase: 0
     };
 
-    const stars = Array.from({ length: 110 }, () => ({
+    const stars = Array.from({ length: 85 }, () => ({
       nx: Math.random(),
-      ny: Math.random() * 0.66,
-      r: 0.7 + Math.random() * 2.3,
+      ny: Math.random() * 0.62,
+      r: 0.8 + Math.random() * 2.2,
       twinkle: Math.random() * Math.PI * 2,
-      hueShift: Math.random() * 70
+      hueShift: Math.random() * 60
     }));
 
     const items = [];
@@ -276,24 +276,24 @@
     let alive = true;
     let score = 0;
     let runEnergy = 0;
-    let zSpeed = 0.75;
+    let zSpeed = 0.74;
     let spawnTimer = 0.5;
     let roadScroll = 0;
-    let timeSec = 0;
+    let cosmosTime = 0;
 
     function resize() {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      horizonY = Math.round(height * 0.27);
-      bottomY = Math.round(height * 0.84);
+      horizonY = Math.round(height * 0.28);
+      bottomY = Math.round(height * 0.83);
     }
 
     resize();
 
     function roadBoundsAtZ(z) {
-      const t = Math.pow(1 - z, 1.42);
-      const topHalfW = Math.max(52, width * 0.12);
-      const botHalfW = Math.min(width * 0.46, 260);
+      const t = Math.pow(1 - z, 1.38);
+      const topHalfW = Math.max(54, width * 0.125);
+      const botHalfW = Math.min(width * 0.46, 255);
       const halfW = topHalfW + (botHalfW - topHalfW) * t;
       const centerX = width * 0.5;
       return {
@@ -301,12 +301,12 @@
         right: centerX + halfW,
         width: halfW * 2,
         centerX,
-        scale: 0.23 + 0.92 * t
+        scale: 0.24 + 0.88 * t
       };
     }
 
     function yAtZ(z) {
-      const t = Math.pow(1 - z, 1.42);
+      const t = Math.pow(1 - z, 1.38);
       return horizonY + (bottomY - horizonY) * t;
     }
 
@@ -315,19 +315,19 @@
       return b.centerX + laneFloat * (b.width / 3);
     }
 
-    function spawnBurst(x, y, color, count = 16) {
+    function spawnBurst(x, y, color, count = 14) {
       for (let i = 0; i < count; i++) {
         const ang = (Math.PI * 2 * i) / count + Math.random() * 0.35;
-        const spd = 75 + Math.random() * 200;
+        const spd = 70 + Math.random() * 190;
         particles.push({
           x,
           y,
           vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd - 55,
+          vy: Math.sin(ang) * spd - 50,
           life: 0.45 + Math.random() * 0.28,
           maxLife: 0.73,
           color,
-          r: 2.4 + Math.random() * 3.8
+          r: 2.5 + Math.random() * 3.8
         });
       }
     }
@@ -340,11 +340,11 @@
     function jump() {
       if (!alive) return;
       if (player.jumps < player.maxJumps) {
-        player.vLift = player.jumps === 0 ? 540 : 490;
+        player.vLift = player.jumps === 0 ? 530 : 480;
         player.jumps += 1;
         const px = laneToX(player.visualLane, 0.08);
         const py = yAtZ(0.08) - player.lift;
-        spawnBurst(px, py, "#c084fc", 10);
+        spawnBurst(px, py, "#c084fc", 9);
       }
     }
 
@@ -381,7 +381,7 @@
       alive = true;
       score = 0;
       runEnergy = 0;
-      zSpeed = 0.75;
+      zSpeed = 0.74;
       spawnTimer = 0.45;
       items.length = 0;
       particles.length = 0;
@@ -401,8 +401,8 @@
       if (!alive) return;
       alive = false;
       const px = laneToX(player.visualLane, 0.08);
-      const py = yAtZ(0.08) - player.lift - 28;
-      spawnBurst(px, py, "#ec4899", 24);
+      const py = yAtZ(0.08) - player.lift - 26;
+      spawnBurst(px, py, "#ec4899", 22);
 
       if (score > bestScore) {
         bestScore = score;
@@ -531,27 +531,27 @@
     let lastTime = performance.now();
 
     function update(dt) {
-      timeSec += dt;
+      cosmosTime += dt;
 
       if (!alive) {
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
           p.x += p.vx * dt;
           p.y += p.vy * dt;
-          p.vy += 420 * dt;
+          p.vy += 410 * dt;
           p.life -= dt;
           if (p.life <= 0) particles.splice(i, 1);
         }
         return;
       }
 
-      zSpeed = Math.min(1.48, zSpeed + dt * 0.022);
-      roadScroll = (roadScroll + zSpeed * dt * 0.38) % 0.25;
-      player.runCycle += dt * (12.5 + zSpeed * 6.5);
+      zSpeed = Math.min(1.45, zSpeed + dt * 0.022);
+      roadScroll = (roadScroll + zSpeed * dt * 0.36) % 0.25;
+      player.runPhase += dt * (12 + zSpeed * 6.5);
       player.visualLane += (player.lane - player.visualLane) * Math.min(1, dt * 16);
 
       if (player.lift > 0 || player.vLift !== 0) {
-        player.vLift -= 1400 * dt;
+        player.vLift -= 1380 * dt;
         player.lift += player.vLift * dt;
         if (player.lift <= 0) {
           player.lift = 0;
@@ -563,12 +563,12 @@
       spawnTimer -= dt;
       if (spawnTimer <= 0) {
         spawnRow();
-        spawnTimer = Math.max(0.54, 1.04 - (zSpeed - 0.75) * 0.55) + Math.random() * 0.22;
+        spawnTimer = Math.max(0.54, 1.04 - (zSpeed - 0.74) * 0.55) + Math.random() * 0.22;
       }
 
       const playerZ = 0.08;
       const playerBottom = yAtZ(playerZ) - player.lift;
-      const playerTop = playerBottom - 62;
+      const playerTop = playerBottom - 60;
 
       for (let i = items.length - 1; i >= 0; i--) {
         const it = items[i];
@@ -586,7 +586,7 @@
 
           if (sameLane && nearPlayer) {
             const b = roadBoundsAtZ(it.z);
-            const bH = (it.tall ? 58 : 38) * b.scale;
+            const bH = (it.tall ? 56 : 36) * b.scale;
             const bBottom = yAtZ(it.z);
             const bTop = bBottom - bH;
 
@@ -598,7 +598,7 @@
         } else if (it.type === "crystal") {
           if (!it.collected && sameLane && it.z <= 0.17 && it.z >= 0.01) {
             const b = roadBoundsAtZ(it.z);
-            const orbY = yAtZ(it.z) - (it.high ? 62 : 25) * b.scale;
+            const orbY = yAtZ(it.z) - (it.high ? 60 : 24) * b.scale;
             const orbRadius = 22 * b.scale;
             const pMidY = (playerTop + playerBottom) * 0.5;
 
@@ -610,8 +610,8 @@
               energyEl.textContent = totalEnergy;
               scoreEl.textContent = score;
               const cx = laneToX(it.lane, it.z);
-              spawnBurst(cx, orbY, "#db2777", 15);
-              spawnBurst(cx, orbY, "#a855f7", 9);
+              spawnBurst(cx, orbY, "#db2777", 14);
+              spawnBurst(cx, orbY, "#a855f7", 8);
               items.splice(i, 1);
               continue;
             }
@@ -627,58 +627,56 @@
         const p = particles[i];
         p.x += p.vx * dt;
         p.y += p.vy * dt;
-        p.vy += 420 * dt;
+        p.vy += 410 * dt;
         p.life -= dt;
         if (p.life <= 0) particles.splice(i, 1);
       }
     }
 
-    function drawCosmos25D() {
-      const skyGrad = ctx.createLinearGradient(0, 0, width, horizonY + 50);
-      skyGrad.addColorStop(0, "#040110");
-      skyGrad.addColorStop(0.45, "#1c083d");
-      skyGrad.addColorStop(0.82, "#3a0c58");
-      skyGrad.addColorStop(1, "#12062a");
+    function drawCosmosAndTrack() {
+      // Переливающийся космический фон
+      const shift = Math.sin(cosmosTime * 0.55) * 18;
+      const skyGrad = ctx.createLinearGradient(0, 0, width, horizonY + 40);
+      skyGrad.addColorStop(0, "#050214");
+      skyGrad.addColorStop(0.45, "#1f0942");
+      skyGrad.addColorStop(0.8, "#3b0d59");
+      skyGrad.addColorStop(1, "#120729");
       ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, width, bottomY + 50);
+      ctx.fillRect(0, 0, width, bottomY + 40);
 
-      // Переливающиеся космические туманности
-      const n1x = width * (0.25 + Math.sin(timeSec * 0.35) * 0.08);
-      const n1y = horizonY * (0.52 + Math.cos(timeSec * 0.28) * 0.12);
-      const n1 = ctx.createRadialGradient(n1x, n1y, 12, n1x, n1y, Math.max(140, width * 0.38));
-      n1.addColorStop(0, "rgba(217, 70, 239, 0.36)");
-      n1.addColorStop(0.55, "rgba(124, 58, 237, 0.18)");
-      n1.addColorStop(1, "rgba(124, 58, 237, 0)");
-      ctx.fillStyle = n1;
-      ctx.fillRect(0, 0, width, horizonY + 40);
+      // Переливающиеся туманности
+      const neb1X = width * (0.28 + Math.sin(cosmosTime * 0.35) * 0.08);
+      const neb1Y = horizonY * (0.55 + Math.cos(cosmosTime * 0.28) * 0.12);
+      const neb1 = ctx.createRadialGradient(neb1X, neb1Y, 10, neb1X, neb1Y, Math.max(130, width * 0.36));
+      neb1.addColorStop(0, "rgba(217, 70, 239, 0.34)");
+      neb1.addColorStop(0.5, "rgba(124, 58, 237, 0.18)");
+      neb1.addColorStop(1, "rgba(124, 58, 237, 0)");
+      ctx.fillStyle = neb1;
+      ctx.fillRect(0, 0, width, horizonY + 30);
 
-      const n2x = width * (0.76 + Math.cos(timeSec * 0.3) * 0.08);
-      const n2y = horizonY * (0.44 + Math.sin(timeSec * 0.38) * 0.1);
-      const n2 = ctx.createRadialGradient(n2x, n2y, 10, n2x, n2y, Math.max(120, width * 0.32));
-      n2.addColorStop(0, "rgba(236, 72, 153, 0.3)");
-      n2.addColorStop(0.6, "rgba(56, 189, 248, 0.12)");
-      n2.addColorStop(1, "rgba(56, 189, 248, 0)");
-      ctx.fillStyle = n2;
-      ctx.fillRect(0, 0, width, horizonY + 40);
+      const neb2X = width * (0.76 + Math.cos(cosmosTime * 0.3) * 0.08);
+      const neb2Y = horizonY * (0.45 + Math.sin(cosmosTime * 0.4) * 0.1);
+      const neb2 = ctx.createRadialGradient(neb2X, neb2Y, 8, neb2X, neb2Y, Math.max(110, width * 0.3));
+      neb2.addColorStop(0, "rgba(236, 72, 153, 0.28)");
+      neb2.addColorStop(0.55, "rgba(56, 189, 248, 0.12)");
+      neb2.addColorStop(1, "rgba(56, 189, 248, 0)");
+      ctx.fillStyle = neb2;
+      ctx.fillRect(0, 0, width, horizonY + 30);
 
-      // Кольцевая планета на горизонте
-      const px = width * 0.72 + Math.sin(timeSec * 0.4) * 6;
-      const py = horizonY * 0.54;
-      const pr = Math.max(20, Math.min(38, width * 0.07));
-      const pGrad = ctx.createLinearGradient(px - pr, py - pr, px + pr, py + pr);
+      // Далёкая планета на горизонте
+      const planetX = width * 0.72 + shift * 0.3;
+      const planetY = horizonY * 0.56;
+      const planetR = Math.max(20, Math.min(38, width * 0.07));
+      const pGrad = ctx.createLinearGradient(planetX - planetR, planetY - planetR, planetX + planetR, planetY + planetR);
       pGrad.addColorStop(0, "#c084fc");
-      pGrad.addColorStop(0.55, "#6d28d9");
+      pGrad.addColorStop(0.6, "#6d28d9");
       pGrad.addColorStop(1, "#1e1b4b");
       ctx.fillStyle = pGrad;
       ctx.beginPath();
-      ctx.arc(px, py, pr, 0, Math.PI * 2);
+      ctx.arc(planetX, planetY, planetR, 0, Math.PI * 2);
       ctx.fill();
 
+      // Кольцо планеты
       ctx.save();
-      ctx.translate(px, py);
-      ctx.rotate(-0.24);
-      ctx.strokeStyle = "rgba(244, 114, 182, 0.55)";
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, pr * 1.68, pr * 0.38, 0, 0, Math.PI * 2);
-      ctx.stroke
+      ctx.translate(planetX, planetY);
+  
