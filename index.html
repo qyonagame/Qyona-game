@@ -16,7 +16,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #050212;
+      background: #060214;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: #f8fafc;
       touch-action: none;
@@ -31,33 +31,26 @@
     }
     #hud {
       position: fixed;
-      top: max(12px, env(safe-area-inset-top));
+      top: 12px;
       left: 12px;
       right: 12px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
       justify-content: space-between;
+      gap: 8px;
       z-index: 5;
       pointer-events: none;
     }
     .hud-group {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
     }
     .pill {
-      background: rgba(16, 7, 38, 0.84);
-      backdrop-filter: blur(8px);
+      background: rgba(18, 8, 42, 0.9);
       border: 1px solid rgba(192, 132, 252, 0.55);
-      border-radius: 13px;
-      padding: 8px 13px;
+      border-radius: 12px;
+      padding: 7px 12px;
       font-size: 14px;
       font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
     .pill.energy {
       border-color: rgba(244, 114, 182, 0.75);
@@ -71,7 +64,7 @@
       position: fixed;
       left: 14px;
       right: 14px;
-      bottom: max(16px, env(safe-area-inset-bottom));
+      bottom: 16px;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
@@ -83,56 +76,48 @@
       display: flex;
       gap: 10px;
       pointer-events: auto;
-      touch-action: none;
     }
     button {
       font-family: inherit;
       color: #fff;
       cursor: pointer;
-      touch-action: manipulation;
     }
     .pad-btn {
-      width: 60px;
-      height: 60px;
-      border-radius: 16px;
+      width: 58px;
+      height: 58px;
+      border-radius: 15px;
       border: 1px solid rgba(192, 132, 252, 0.6);
-      background: rgba(25, 10, 58, 0.88);
-      backdrop-filter: blur(8px);
+      background: rgba(26, 11, 60, 0.92);
       font-size: 20px;
       font-weight: 800;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
     }
-    .pad-btn:active, .pad-btn.active {
+    .pad-btn:active {
       background: #7e22ce;
       transform: scale(0.95);
     }
     #jumpBtn {
       pointer-events: auto;
-      touch-action: none;
-      min-width: 132px;
-      height: 60px;
-      padding: 0 20px;
-      border-radius: 16px;
+      min-width: 126px;
+      height: 58px;
+      padding: 0 18px;
+      border-radius: 15px;
       border: 1px solid #f472b6;
-      background: linear-gradient(135deg, #7e22ce, #db2777);
+      background: #9333ea;
       font-size: 15px;
       font-weight: 800;
-      letter-spacing: 0.4px;
-      box-shadow: 0 8px 24px rgba(219, 39, 119, 0.45);
     }
-    #jumpBtn:active, #jumpBtn.active {
-      background: linear-gradient(135deg, #9333ea, #ec4899);
+    #jumpBtn:active {
+      background: #db2777;
       transform: scale(0.96);
     }
     #hint {
       position: fixed;
-      bottom: calc(max(16px, env(safe-area-inset-bottom)) + 70px);
+      bottom: 84px;
       left: 50%;
       transform: translateX(-50%);
       font-size: 12px;
       color: rgba(248, 250, 252, 0.85);
-      background: rgba(14, 5, 32, 0.72);
-      backdrop-filter: blur(6px);
+      background: rgba(14, 5, 32, 0.8);
       border: 1px solid rgba(244, 114, 182, 0.35);
       padding: 5px 12px;
       border-radius: 999px;
@@ -147,24 +132,21 @@
       display: none;
       align-items: center;
       justify-content: center;
-      background: rgba(5, 2, 16, 0.84);
-      backdrop-filter: blur(6px);
+      background: rgba(5, 2, 16, 0.86);
       padding: 18px;
     }
     .modal-card {
       width: 100%;
-      max-width: 350px;
-      background: linear-gradient(180deg, #1b0b3d, #100626);
+      max-width: 340px;
+      background: #160934;
       border: 1px solid rgba(244, 114, 182, 0.65);
-      border-radius: 22px;
-      padding: 24px 20px;
+      border-radius: 20px;
+      padding: 22px 18px;
       text-align: center;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
     }
     .modal-card h2 {
       font-size: 22px;
       margin-bottom: 10px;
-      color: #fdf4ff;
     }
     .stats-line {
       font-size: 14px;
@@ -172,20 +154,17 @@
       margin-bottom: 18px;
       line-height: 1.65;
     }
-    .stats-line b {
-      color: #fff;
-    }
     #restartBtn {
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       border-radius: 14px;
       border: 1px solid #f472b6;
-      background: linear-gradient(135deg, #7e22ce, #db2777);
+      background: #9333ea;
       font-size: 15px;
       font-weight: 800;
-      box-shadow: 0 8px 22px rgba(219, 39, 119, 0.4);
     }
     #restartBtn:active {
+      background: #db2777;
       transform: scale(0.98);
     }
   </style>
@@ -207,8 +186,8 @@
 
   <div id="controls">
     <div class="move-pad">
-      <button id="leftBtn" class="pad-btn" type="button" aria-label="Move Left">◀</button>
-      <button id="rightBtn" class="pad-btn" type="button" aria-label="Move Right">▶</button>
+      <button id="leftBtn" class="pad-btn" type="button">◀</button>
+      <button id="rightBtn" class="pad-btn" type="button">▶</button>
     </div>
     <button id="jumpBtn" type="button">JUMP</button>
   </div>
@@ -238,19 +217,31 @@
     const finalBestEl = document.getElementById("finalBest");
     const totalEnergyEl = document.getElementById("totalEnergy");
 
-    const STORAGE_BEST = "qyona_cosmic_best_v3";
-    const STORAGE_ENERGY = "qyona_cosmic_energy_v3";
+    let bestScore = 0;
+    let totalEnergy = 0;
+    try {
+      bestScore = Number(localStorage.getItem("qyona_frontier_best") || 0) || 0;
+      totalEnergy = Number(localStorage.getItem("qyona_frontier_energy") || 0) || 0;
+    } catch (_) {}
 
-    let bestScore = Number(localStorage.getItem(STORAGE_BEST) || 0) || 0;
-    let totalEnergy = Number(localStorage.getItem(STORAGE_ENERGY) || 0) || 0;
+    bestEl.textContent = String(bestScore);
+    energyEl.textContent = String(totalEnergy);
 
-    bestEl.textContent = bestScore;
-    energyEl.textContent = totalEnergy;
+    let w = window.innerWidth || 360;
+    let h = window.innerHeight || 640;
+    let horizonY = Math.round(h * 0.28);
+    let bottomY = Math.round(h * 0.84);
 
-    let width = 0;
-    let height = 0;
-    let horizonY = 0;
-    let bottomY = 0;
+    function resize() {
+      w = Math.max(240, window.innerWidth || 360);
+      h = Math.max(320, window.innerHeight || 640);
+      canvas.width = w;
+      canvas.height = h;
+      horizonY = Math.round(h * 0.28);
+      bottomY = Math.round(h * 0.84);
+    }
+    resize();
+    window.addEventListener("resize", resize);
 
     const player = {
       lane: 0,
@@ -259,15 +250,14 @@
       vLift: 0,
       jumps: 0,
       maxJumps: 2,
-      runPhase: 0
+      runCycle: 0
     };
 
-    const stars = Array.from({ length: 85 }, () => ({
-      nx: Math.random(),
-      ny: Math.random() * 0.62,
-      r: 0.8 + Math.random() * 2.2,
-      twinkle: Math.random() * Math.PI * 2,
-      hueShift: Math.random() * 60
+    const stars = Array.from({ length: 70 }, () => ({
+      x: Math.random(),
+      y: Math.random() * 0.62,
+      r: 1 + Math.random() * 2,
+      p: Math.random() * 6.28
     }));
 
     const items = [];
@@ -276,282 +266,185 @@
     let alive = true;
     let score = 0;
     let runEnergy = 0;
-    let zSpeed = 0.74;
+    let speed = 0.74;
     let spawnTimer = 0.5;
-    let roadScroll = 0;
-    let cosmosTime = 0;
+    let scroll = 0;
+    let tNow = 0;
 
-    function resize() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      horizonY = Math.round(height * 0.28);
-      bottomY = Math.round(height * 0.83);
-    }
-
-    resize();
-
-    function roadBoundsAtZ(z) {
-      const t = Math.pow(1 - z, 1.38);
-      const topHalfW = Math.max(54, width * 0.125);
-      const botHalfW = Math.min(width * 0.46, 255);
-      const halfW = topHalfW + (botHalfW - topHalfW) * t;
-      const centerX = width * 0.5;
+    function roadAt(z) {
+      const cz = Math.max(0, Math.min(1, z));
+      const p = Math.pow(1 - cz, 1.35);
+      const topHalf = Math.max(54, w * 0.13);
+      const botHalf = Math.min(w * 0.45, 250);
+      const half = topHalf + (botHalf - topHalf) * p;
+      const cx = w * 0.5;
+      const y = horizonY + (bottomY - horizonY) * p;
       return {
-        left: centerX - halfW,
-        right: centerX + halfW,
-        width: halfW * 2,
-        centerX,
-        scale: 0.24 + 0.88 * t
+        left: cx - half,
+        right: cx + half,
+        width: half * 2,
+        cx,
+        y,
+        scale: 0.26 + 0.86 * p
       };
     }
 
-    function yAtZ(z) {
-      const t = Math.pow(1 - z, 1.38);
-      return horizonY + (bottomY - horizonY) * t;
+    function laneX(laneFloat, z) {
+      const r = roadAt(z);
+      return r.cx + laneFloat * (r.width / 3);
     }
 
-    function laneToX(laneFloat, z) {
-      const b = roadBoundsAtZ(z);
-      return b.centerX + laneFloat * (b.width / 3);
-    }
-
-    function spawnBurst(x, y, color, count = 14) {
+    function burst(x, y, color, count) {
       for (let i = 0; i < count; i++) {
-        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.35;
-        const spd = 70 + Math.random() * 190;
+        const a = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+        const sp = 70 + Math.random() * 165;
         particles.push({
-          x,
-          y,
-          vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd - 50,
-          life: 0.45 + Math.random() * 0.28,
-          maxLife: 0.73,
+          x, y,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp - 40,
+          life: 0.5,
+          maxLife: 0.5,
           color,
-          r: 2.5 + Math.random() * 3.8
+          r: 2.5 + Math.random() * 2.5
         });
       }
     }
 
-    function changeLane(delta) {
+    function moveLane(d) {
       if (!alive) return;
-      player.lane = Math.max(-1, Math.min(1, player.lane + delta));
+      player.lane = Math.max(-1, Math.min(1, player.lane + d));
     }
 
-    function jump() {
+    function doJump() {
       if (!alive) return;
       if (player.jumps < player.maxJumps) {
-        player.vLift = player.jumps === 0 ? 530 : 480;
+        player.vLift = player.jumps === 0 ? 525 : 480;
         player.jumps += 1;
-        const px = laneToX(player.visualLane, 0.08);
-        const py = yAtZ(0.08) - player.lift;
-        spawnBurst(px, py, "#c084fc", 9);
+        const r = roadAt(0.08);
+        burst(laneX(player.visualLane, 0.08), r.y - player.lift, "#c084fc", 8);
       }
     }
 
-    function spawnRow() {
+    function spawnItem() {
       const lanes = [-1, 0, 1];
-      const barrierLane = lanes[Math.floor(Math.random() * lanes.length)];
-      const tall = Math.random() < 0.42;
-
+      const bLane = lanes[Math.floor(Math.random() * lanes.length)];
       items.push({
         type: "barrier",
-        lane: barrierLane,
+        lane: bLane,
         z: 1.0,
-        tall,
+        tall: Math.random() < 0.42,
         passed: false
       });
 
-      const freeLanes = lanes.filter((l) => l !== barrierLane);
-      const orbLane = Math.random() < 0.25
-        ? barrierLane
-        : freeLanes[Math.floor(Math.random() * freeLanes.length)];
-      const highOrb = orbLane === barrierLane || Math.random() < 0.42;
-
+      const free = lanes.filter((l) => l !== bLane);
+      const cLane = Math.random() < 0.25 ? bLane : free[Math.floor(Math.random() * free.length)];
       items.push({
         type: "crystal",
-        lane: orbLane,
+        lane: cLane,
         z: 0.96,
-        high: highOrb,
-        phase: Math.random() * Math.PI * 2,
-        collected: false
+        high: cLane === bLane || Math.random() < 0.4,
+        phase: Math.random() * 6.28,
+        got: false
       });
     }
 
-    function resetGame() {
+    function gameOver() {
+      if (!alive) return;
+      alive = false;
+      const r = roadAt(0.08);
+      burst(laneX(player.visualLane, 0.08), r.y - player.lift - 24, "#ec4899", 18);
+
+      if (score > bestScore) {
+        bestScore = score;
+        try { localStorage.setItem("qyona_frontier_best", String(bestScore)); } catch (_) {}
+      }
+      try { localStorage.setItem("qyona_frontier_energy", String(totalEnergy)); } catch (_) {}
+
+      bestEl.textContent = String(bestScore);
+      energyEl.textContent = String(totalEnergy);
+      finalScoreEl.textContent = String(score);
+      runEnergyEl.textContent = String(runEnergy);
+      finalBestEl.textContent = String(bestScore);
+      totalEnergyEl.textContent = String(totalEnergy);
+      modalEl.style.display = "flex";
+    }
+
+    function restart() {
       alive = true;
       score = 0;
       runEnergy = 0;
-      zSpeed = 0.74;
+      speed = 0.74;
       spawnTimer = 0.45;
       items.length = 0;
       particles.length = 0;
-
       player.lane = 0;
       player.visualLane = 0;
       player.lift = 0;
       player.vLift = 0;
       player.jumps = 0;
-
       scoreEl.textContent = "0";
-      energyEl.textContent = totalEnergy;
+      energyEl.textContent = String(totalEnergy);
       modalEl.style.display = "none";
     }
 
-    function triggerGameOver() {
-      if (!alive) return;
-      alive = false;
-      const px = laneToX(player.visualLane, 0.08);
-      const py = yAtZ(0.08) - player.lift - 26;
-      spawnBurst(px, py, "#ec4899", 22);
+    document.getElementById("leftBtn").addEventListener("pointerdown", (e) => { e.preventDefault(); moveLane(-1); });
+    document.getElementById("rightBtn").addEventListener("pointerdown", (e) => { e.preventDefault(); moveLane(1); });
+    document.getElementById("jumpBtn").addEventListener("pointerdown", (e) => { e.preventDefault(); doJump(); });
+    document.getElementById("restartBtn").addEventListener("pointerdown", (e) => { e.preventDefault(); restart(); });
 
-      if (score > bestScore) {
-        bestScore = score;
-        localStorage.setItem(STORAGE_BEST, String(bestScore));
-      }
-      localStorage.setItem(STORAGE_ENERGY, String(totalEnergy));
-
-      bestEl.textContent = bestScore;
-      energyEl.textContent = totalEnergy;
-      finalScoreEl.textContent = score;
-      runEnergyEl.textContent = runEnergy;
-      finalBestEl.textContent = bestScore;
-      totalEnergyEl.textContent = totalEnergy;
-      modalEl.style.display = "flex";
-    }
-
-    window.addEventListener("resize", resize);
-
-    const leftBtn = document.getElementById("leftBtn");
-    const rightBtn = document.getElementById("rightBtn");
-    const jumpBtn = document.getElementById("jumpBtn");
-    const restartBtn = document.getElementById("restartBtn");
-
-    leftBtn.addEventListener("pointerdown", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      leftBtn.classList.add("active");
-      changeLane(-1);
-    });
-    const releaseLeft = (e) => {
-      e.stopPropagation();
-      leftBtn.classList.remove("active");
-    };
-    leftBtn.addEventListener("pointerup", releaseLeft);
-    leftBtn.addEventListener("pointercancel", releaseLeft);
-    leftBtn.addEventListener("pointerleave", releaseLeft);
-
-    rightBtn.addEventListener("pointerdown", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      rightBtn.classList.add("active");
-      changeLane(1);
-    });
-    const releaseRight = (e) => {
-      e.stopPropagation();
-      rightBtn.classList.remove("active");
-    };
-    rightBtn.addEventListener("pointerup", releaseRight);
-    rightBtn.addEventListener("pointercancel", releaseRight);
-    rightBtn.addEventListener("pointerleave", releaseRight);
-
-    jumpBtn.addEventListener("pointerdown", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      jumpBtn.classList.add("active");
-      jump();
-    });
-    const releaseJump = (e) => {
-      e.stopPropagation();
-      jumpBtn.classList.remove("active");
-    };
-    jumpBtn.addEventListener("pointerup", releaseJump);
-    jumpBtn.addEventListener("pointercancel", releaseJump);
-    jumpBtn.addEventListener("pointerleave", releaseJump);
-
-    restartBtn.addEventListener("pointerdown", (e) => {
-      e.preventDefault();
-      resetGame();
-    });
-
-    let touchActive = false;
-    let startX = 0;
-    let startY = 0;
-    let startTime = 0;
-    let swiped = false;
-
+    let sx = 0, sy = 0, st = 0, tracking = false, swiped = false;
     canvas.addEventListener("pointerdown", (e) => {
       if (!alive) return;
-      e.preventDefault();
-      canvas.setPointerCapture(e.pointerId);
-      touchActive = true;
-      startX = e.clientX;
-      startY = e.clientY;
-      startTime = performance.now();
+      tracking = true;
       swiped = false;
+      sx = e.clientX;
+      sy = e.clientY;
+      st = performance.now();
     });
-
     canvas.addEventListener("pointermove", (e) => {
-      if (!touchActive || !alive || swiped) return;
-      e.preventDefault();
-      const dx = e.clientX - startX;
+      if (!tracking || !alive || swiped) return;
+      const dx = e.clientX - sx;
       if (Math.abs(dx) > 24) {
         swiped = true;
-        changeLane(dx > 0 ? 1 : -1);
+        moveLane(dx > 0 ? 1 : -1);
       }
     });
-
     canvas.addEventListener("pointerup", (e) => {
-      if (!touchActive) return;
-      const dtMs = performance.now() - startTime;
-      const distX = Math.abs(e.clientX - startX);
-      const distY = Math.abs(e.clientY - startY);
-      touchActive = false;
-
-      if (alive && !swiped && dtMs < 270 && distX < 20 && distY < 26) {
-        jump();
+      if (!tracking) return;
+      tracking = false;
+      if (alive && !swiped && performance.now() - st < 270 && Math.abs(e.clientX - sx) < 20 && Math.abs(e.clientY - sy) < 26) {
+        doJump();
       }
     });
-
-    canvas.addEventListener("pointercancel", () => {
-      touchActive = false;
-    });
+    canvas.addEventListener("pointercancel", () => { tracking = false; });
 
     window.addEventListener("keydown", (e) => {
-      if (e.code === "Space" || e.code === "ArrowUp" || e.key.toLowerCase() === "w") {
-        e.preventDefault();
-        if (alive) jump();
-        else resetGame();
-      } else if (e.code === "ArrowLeft" || e.key.toLowerCase() === "a") {
-        changeLane(-1);
-      } else if (e.code === "ArrowRight" || e.key.toLowerCase() === "d") {
-        changeLane(1);
-      }
+      if (e.code === "Space" || e.code === "ArrowUp") { e.preventDefault(); if (alive) doJump(); else restart(); }
+      else if (e.code === "ArrowLeft") moveLane(-1);
+      else if (e.code === "ArrowRight") moveLane(1);
     });
 
-    let lastTime = performance.now();
-
     function update(dt) {
-      cosmosTime += dt;
-
+      tNow += dt;
       if (!alive) {
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
           p.x += p.vx * dt;
           p.y += p.vy * dt;
-          p.vy += 410 * dt;
+          p.vy += 400 * dt;
           p.life -= dt;
           if (p.life <= 0) particles.splice(i, 1);
         }
         return;
       }
 
-      zSpeed = Math.min(1.45, zSpeed + dt * 0.022);
-      roadScroll = (roadScroll + zSpeed * dt * 0.36) % 0.25;
-      player.runPhase += dt * (12 + zSpeed * 6.5);
-      player.visualLane += (player.lane - player.visualLane) * Math.min(1, dt * 16);
+      speed = Math.min(1.42, speed + dt * 0.02);
+      scroll = (scroll + speed * dt * 0.36) % 0.25;
+      player.runCycle += dt * (12 + speed * 6);
+      player.visualLane += (player.lane - player.visualLane) * Math.min(1, dt * 15);
 
       if (player.lift > 0 || player.vLift !== 0) {
-        player.vLift -= 1380 * dt;
+        player.vLift -= 1360 * dt;
         player.lift += player.vLift * dt;
         if (player.lift <= 0) {
           player.lift = 0;
@@ -562,121 +455,246 @@
 
       spawnTimer -= dt;
       if (spawnTimer <= 0) {
-        spawnRow();
-        spawnTimer = Math.max(0.54, 1.04 - (zSpeed - 0.74) * 0.55) + Math.random() * 0.22;
+        spawnItem();
+        spawnTimer = Math.max(0.56, 1.05 - (speed - 0.74) * 0.5) + Math.random() * 0.2;
       }
 
-      const playerZ = 0.08;
-      const playerBottom = yAtZ(playerZ) - player.lift;
-      const playerTop = playerBottom - 60;
+      const pr = roadAt(0.08);
+      const pBot = pr.y - player.lift;
+      const pTop = pBot - 58;
 
       for (let i = items.length - 1; i >= 0; i--) {
         const it = items[i];
-        it.z -= zSpeed * dt;
-
+        it.z -= speed * dt;
+        const r = roadAt(it.z);
         const sameLane = Math.abs(it.lane - player.visualLane) < 0.36;
-        const nearPlayer = it.z <= 0.14 && it.z >= 0.01;
 
         if (it.type === "barrier") {
-          if (!it.passed && it.z < playerZ - 0.04) {
+          if (!it.passed && it.z < 0.04) {
             it.passed = true;
             score += 1;
-            scoreEl.textContent = score;
+            scoreEl.textContent = String(score);
           }
-
-          if (sameLane && nearPlayer) {
-            const b = roadBoundsAtZ(it.z);
-            const bH = (it.tall ? 56 : 36) * b.scale;
-            const bBottom = yAtZ(it.z);
-            const bTop = bBottom - bH;
-
-            if (playerBottom > bTop + 6 && playerTop < bBottom - 4) {
-              triggerGameOver();
+          if (sameLane && it.z <= 0.14 && it.z >= 0.01) {
+            const bh = (it.tall ? 54 : 36) * r.scale;
+            if (pBot > r.y - bh + 6 && pTop < r.y - 4) {
+              gameOver();
               break;
             }
           }
-        } else if (it.type === "crystal") {
-          if (!it.collected && sameLane && it.z <= 0.17 && it.z >= 0.01) {
-            const b = roadBoundsAtZ(it.z);
-            const orbY = yAtZ(it.z) - (it.high ? 60 : 24) * b.scale;
-            const orbRadius = 22 * b.scale;
-            const pMidY = (playerTop + playerBottom) * 0.5;
-
-            if (Math.abs(pMidY - orbY) < orbRadius + 28) {
-              it.collected = true;
-              runEnergy += 1;
-              totalEnergy += 1;
-              score += 2;
-              energyEl.textContent = totalEnergy;
-              scoreEl.textContent = score;
-              const cx = laneToX(it.lane, it.z);
-              spawnBurst(cx, orbY, "#db2777", 14);
-              spawnBurst(cx, orbY, "#a855f7", 8);
-              items.splice(i, 1);
-              continue;
-            }
+        } else if (!it.got && sameLane && it.z <= 0.17 && it.z >= 0.01) {
+          const cy = r.y - (it.high ? 58 : 24) * r.scale;
+          if (Math.abs((pTop + pBot) * 0.5 - cy) < 42 * r.scale) {
+            it.got = true;
+            runEnergy += 1;
+            totalEnergy += 1;
+            score += 2;
+            energyEl.textContent = String(totalEnergy);
+            scoreEl.textContent = String(score);
+            const cx = laneX(it.lane, it.z);
+            burst(cx, cy, "#db2777", 12);
+            burst(cx, cy, "#a855f7", 7);
+            items.splice(i, 1);
+            continue;
           }
         }
 
-        if (it.z < -0.06) {
-          items.splice(i, 1);
-        }
+        if (it.z < -0.06) items.splice(i, 1);
       }
 
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx * dt;
         p.y += p.vy * dt;
-        p.vy += 410 * dt;
+        p.vy += 400 * dt;
         p.life -= dt;
         if (p.life <= 0) particles.splice(i, 1);
       }
     }
 
-    function drawCosmosAndTrack() {
-      const shift = Math.sin(cosmosTime * 0.55) * 18;
-      const skyGrad = ctx.createLinearGradient(0, 0, width, horizonY + 40);
-      skyGrad.addColorStop(0, "#050214");
-      skyGrad.addColorStop(0.45, "#1f0942");
-      skyGrad.addColorStop(0.8, "#3b0d59");
-      skyGrad.addColorStop(1, "#120729");
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, width, bottomY + 40);
+    function draw() {
+      ctx.fillStyle = "#08031a";
+      ctx.fillRect(0, 0, w, h);
 
-      const neb1X = width * (0.28 + Math.sin(cosmosTime * 0.35) * 0.08);
-      const neb1Y = horizonY * (0.55 + Math.cos(cosmosTime * 0.28) * 0.12);
-      const neb1 = ctx.createRadialGradient(neb1X, neb1Y, 10, neb1X, neb1Y, Math.max(130, width * 0.36));
-      neb1.addColorStop(0, "rgba(217, 70, 239, 0.34)");
-      neb1.addColorStop(0.5, "rgba(124, 58, 237, 0.18)");
-      neb1.addColorStop(1, "rgba(124, 58, 237, 0)");
-      ctx.fillStyle = neb1;
-      ctx.fillRect(0, 0, width, horizonY + 30);
-
-      const neb2X = width * (0.76 + Math.cos(cosmosTime * 0.3) * 0.08);
-      const neb2Y = horizonY * (0.45 + Math.sin(cosmosTime * 0.4) * 0.1);
-      const neb2 = ctx.createRadialGradient(neb2X, neb2Y, 8, neb2X, neb2Y, Math.max(110, width * 0.3));
-      neb2.addColorStop(0, "rgba(236, 72, 153, 0.28)");
-      neb2.addColorStop(0.55, "rgba(56, 189, 248, 0.12)");
-      neb2.addColorStop(1, "rgba(56, 189, 248, 0)");
-      ctx.fillStyle = neb2;
-      ctx.fillRect(0, 0, width, horizonY + 30);
-
-      const planetX = width * 0.72 + shift * 0.3;
-      const planetY = horizonY * 0.56;
-      const planetR = Math.max(20, Math.min(38, width * 0.07));
-      const pGrad = ctx.createLinearGradient(planetX - planetR, planetY - planetR, planetX + planetR, planetY + planetR);
-      pGrad.addColorStop(0, "#c084fc");
-      pGrad.addColorStop(0.6, "#6d28d9");
-      pGrad.addColorStop(1, "#1e1b4b");
-      ctx.fillStyle = pGrad;
+      ctx.fillStyle = "rgba(147, 51, 234, 0.2)";
       ctx.beginPath();
-      ctx.arc(planetX, planetY, planetR, 0, Math.PI * 2);
+      ctx.arc(w * (0.28 + Math.sin(tNow * 0.4) * 0.05), horizonY * 0.55, Math.max(70, w * 0.22), 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(219, 39, 119, 0.18)";
+      ctx.beginPath();
+      ctx.arc(w * (0.76 + Math.cos(tNow * 0.35) * 0.05), horizonY * 0.45, Math.max(60, w * 0.18), 0, Math.PI * 2);
+      ctx.fill();
+
+      for (const s of stars) {
+        const a = 0.4 + 0.6 * Math.sin(tNow * 3 + s.p);
+        ctx.fillStyle = `rgba(240, 220, 255, ${a.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const topR = roadAt(1);
+      const botR = roadAt(0);
+
+      ctx.fillStyle = "#14082e";
+      ctx.beginPath();
+      ctx.moveTo(topR.left, topR.y);
+      ctx.lineTo(topR.right, topR.y);
+      ctx.lineTo(botR.right, botR.y);
+      ctx.lineTo(botR.left, botR.y);
+      ctx.closePath();
+      ctx.fill();
+
+      for (const off of [-1.5, -0.5, 0.5, 1.5]) {
+        const edge = Math.abs(off) === 1.5;
+        ctx.strokeStyle = edge ? "#e879f9" : "rgba(192, 132, 252, 0.38)";
+        ctx.lineWidth = edge ? 3 : 2;
+        ctx.beginPath();
+        ctx.moveTo(topR.cx + off * (topR.width / 3), topR.y);
+        ctx.lineTo(botR.cx + off * (botR.width / 3), botR.y);
+        ctx.stroke();
+      }
+
+      for (let k = 0; k < 6; k++) {
+        const z = ((k * 0.18 + scroll) % 1.0);
+        if (z < 0.03) continue;
+        const r = roadAt(z);
+        ctx.strokeStyle = "rgba(216, 180, 254, 0.25)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(r.left, r.y);
+        ctx.lineTo(r.right, r.y);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = "#060212";
+      ctx.fillRect(0, bottomY, w, h - bottomY);
+
+      const sorted = [...items].sort((a, b) => b.z - a.z);
+      for (const it of sorted) {
+        const r = roadAt(it.z);
+        const x = laneX(it.lane, it.z);
+        if (it.type === "barrier") {
+          const bw = 44 * r.scale;
+          const bh = (it.tall ? 54 : 36) * r.scale;
+          ctx.fillStyle = "#e11d48";
+          ctx.fillRect(x - bw * 0.5, r.y - bh, bw, bh);
+          ctx.strokeStyle = "#fda4af";
+          ctx.lineWidth = Math.max(1.5, 2 * r.scale);
+          ctx.strokeRect(x - bw * 0.5, r.y - bh, bw, bh);
+          ctx.fillStyle = "#fde047";
+          ctx.fillRect(x - bw * 0.35, r.y - bh + 5 * r.scale, bw * 0.7, 5 * r.scale);
+        } else if (!it.got) {
+          const bob = Math.sin(tNow * 5 + it.phase) * 4.5 * r.scale;
+          const cy = r.y - (it.high ? 58 : 24) * r.scale + bob;
+          const cr = 16 * r.scale;
+          ctx.fillStyle = "rgba(219, 39, 119, 0.34)";
+          ctx.beginPath();
+          ctx.arc(x, cy, cr * 1.9, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#9333ea";
+          ctx.strokeStyle = "#f472b6";
+          ctx.lineWidth = Math.max(1.5, 2 * r.scale);
+          ctx.beginPath();
+          ctx.moveTo(x, cy - cr * 1.2);
+          ctx.lineTo(x + cr * 0.85, cy);
+          ctx.lineTo(x, cy + cr * 1.2);
+          ctx.lineTo(x - cr * 0.85, cy);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+
+      const pr = roadAt(0.08);
+      const px = laneX(player.visualLane, 0.08);
+      const stride = Math.sin(player.runCycle);
+      const py = pr.y - player.lift - (player.lift > 0 ? 0 : Math.abs(stride) * 3.5 * pr.scale);
+      const s = pr.scale * 1.2;
+
+      ctx.fillStyle = "rgba(4, 1, 14, 0.65)";
+      ctx.beginPath();
+      ctx.ellipse(px, pr.y + 2, 22 * s, 7 * s, 0, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.save();
-      ctx.translate(planetX, planetY);
-      ctx.rotate(-0.24);
-      ctx.strokeStyle = "rgba(244, 114, 182, 0.52)";
-      ctx.lineWidth = 2.2;
+      ctx.translate(px + (player.lane - player.visualLane) * 4 * s, py);
+      ctx.rotate((player.lane - player.visualLane) * 0.18);
+
+      ctx.fillStyle = "#6b21a8";
       ctx.beginPath();
-      ctx.ellipse(0, 0, 
+      ctx.moveTo(-14 * s, -35 * s);
+      ctx.lineTo(14 * s, -35 * s);
+      ctx.lineTo(22 * s, -7 * s + stride * 3 * s);
+      ctx.lineTo(-22 * s, -7 * s - stride * 3 * s);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = "#09090b";
+      ctx.lineWidth = 7 * s;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-8 * s, -15 * s);
+      ctx.lineTo(-8 * s + stride * 4 * s, -2 * s - Math.max(0, stride) * 5 * s);
+      ctx.moveTo(8 * s, -15 * s);
+      ctx.lineTo(8 * s - stride * 4 * s, -2 * s - Math.max(0, -stride) * 5 * s);
+      ctx.stroke();
+
+      ctx.fillStyle = "#0e0e14";
+      ctx.strokeStyle = "#a855f7";
+      ctx.lineWidth = 1.8 * s;
+      ctx.fillRect(-15 * s, -34 * s, 30 * s, 21 * s);
+      ctx.strokeRect(-15 * s, -34 * s, 30 * s, 21 * s);
+
+      ctx.fillStyle = "#d8b4fe";
+      ctx.font = `900 ${Math.round(13 * s)}px sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("Q", 0, -23.5 * s);
+
+      ctx.fillStyle = "#9333ea";
+      ctx.beginPath();
+      ctx.arc(0, -46 * s, 13.5 * s, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "#d8b4fe";
+      ctx.lineWidth = 2.2 * s;
+      ctx.beginPath();
+      ctx.moveTo(-7 * s, -57 * s);
+      ctx.lineTo(-13 * s, -69 * s);
+      ctx.moveTo(7 * s, -57 * s);
+      ctx.lineTo(13 * s, -69 * s);
+      ctx.stroke();
+
+      ctx.fillStyle = "#f472b6";
+      ctx.beginPath();
+      ctx.arc(-13 * s, -69 * s, 3.2 * s, 0, Math.PI * 2);
+      ctx.arc(13 * s, -69 * s, 3.2 * s, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+
+      for (const p of particles) {
+        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    let last = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
+      last = now;
+      update(dt);
+      draw();
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
