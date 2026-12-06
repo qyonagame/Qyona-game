@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -203,25 +203,25 @@
     </div>
   </div>
 
-  <div id="hint">Свайп / ◀ ▶ — линии • Тап / «Прыжок» — прыжок (×2)</div>
+  <div id="hint">Swipe / ◀ ▶ — Lanes • Tap / Jump — Jump (×2)</div>
 
   <div id="controls">
     <div class="move-pad">
-      <button id="leftBtn" class="pad-btn" type="button" aria-label="Влево">◀</button>
-      <button id="rightBtn" class="pad-btn" type="button" aria-label="Вправо">▶</button>
+      <button id="leftBtn" class="pad-btn" type="button" aria-label="Move Left">◀</button>
+      <button id="rightBtn" class="pad-btn" type="button" aria-label="Move Right">▶</button>
     </div>
-    <button id="jumpBtn" type="button">ПРЫЖОК</button>
+    <button id="jumpBtn" type="button">JUMP</button>
   </div>
 
   <div id="gameOverModal">
     <div class="modal-card">
-      <h2>Столкновение!</h2>
+      <h2>Barrier Hit!</h2>
       <div class="stats-line">
-        Очки: <b id="finalScore">0</b><br />
-        Кристаллов за забег: <b id="runEnergy">0</b><br />
-        Рекорд: <b id="finalBest">0</b> • Всего энергии: <b id="totalEnergy">0</b>
+        Score: <b id="finalScore">0</b><br />
+        Run Crystals: <b id="runEnergy">0</b><br />
+        Best: <b id="finalBest">0</b> • Total Energy: <b id="totalEnergy">0</b>
       </div>
-      <button id="restartBtn" type="button">Снова в путь</button>
+      <button id="restartBtn" type="button">Run Again</button>
     </div>
   </div>
 
@@ -634,7 +634,6 @@
     }
 
     function drawCosmosAndTrack() {
-      // Переливающийся космический фон
       const shift = Math.sin(cosmosTime * 0.55) * 18;
       const skyGrad = ctx.createLinearGradient(0, 0, width, horizonY + 40);
       skyGrad.addColorStop(0, "#050214");
@@ -644,7 +643,6 @@
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, width, bottomY + 40);
 
-      // Переливающиеся туманности
       const neb1X = width * (0.28 + Math.sin(cosmosTime * 0.35) * 0.08);
       const neb1Y = horizonY * (0.55 + Math.cos(cosmosTime * 0.28) * 0.12);
       const neb1 = ctx.createRadialGradient(neb1X, neb1Y, 10, neb1X, neb1Y, Math.max(130, width * 0.36));
@@ -663,7 +661,6 @@
       ctx.fillStyle = neb2;
       ctx.fillRect(0, 0, width, horizonY + 30);
 
-      // Далёкая планета на горизонте
       const planetX = width * 0.72 + shift * 0.3;
       const planetY = horizonY * 0.56;
       const planetR = Math.max(20, Math.min(38, width * 0.07));
@@ -676,7 +673,10 @@
       ctx.arc(planetX, planetY, planetR, 0, Math.PI * 2);
       ctx.fill();
 
-      // Кольцо планеты
       ctx.save();
       ctx.translate(planetX, planetY);
-  
+      ctx.rotate(-0.24);
+      ctx.strokeStyle = "rgba(244, 114, 182, 0.52)";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 
