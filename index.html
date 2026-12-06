@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>QYONA Cosmic Frontier — 3-Lane Runner</title>
+  <title>QYONA Cosmic Frontier</title>
   <style>
     * {
       box-sizing: border-box;
@@ -16,7 +16,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #060214;
+      background: #050212;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: #f8fafc;
       touch-action: none;
@@ -47,19 +47,21 @@
       flex-wrap: wrap;
     }
     .pill {
-      background: rgba(18, 8, 42, 0.9);
+      background: rgba(16, 7, 38, 0.84);
+      backdrop-filter: blur(8px);
       border: 1px solid rgba(192, 132, 252, 0.55);
-      border-radius: 12px;
-      padding: 7px 12px;
+      border-radius: 13px;
+      padding: 8px 13px;
       font-size: 14px;
       font-weight: 800;
       display: flex;
       align-items: center;
       gap: 6px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
     .pill.energy {
       border-color: rgba(244, 114, 182, 0.75);
-      color: #f9a8d4;
+      color: #fbcfe8;
     }
     .pill.best {
       border-color: rgba(251, 191, 36, 0.65);
@@ -79,7 +81,7 @@
     }
     .move-pad {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       pointer-events: auto;
       touch-action: none;
     }
@@ -90,46 +92,49 @@
       touch-action: manipulation;
     }
     .pad-btn {
-      width: 58px;
-      height: 58px;
-      border-radius: 15px;
-      border: 1px solid rgba(192, 132, 252, 0.55);
-      background: rgba(28, 11, 64, 0.92);
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      border: 1px solid rgba(192, 132, 252, 0.6);
+      background: rgba(25, 10, 58, 0.88);
+      backdrop-filter: blur(8px);
       font-size: 20px;
       font-weight: 800;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
     }
     .pad-btn:active, .pad-btn.active {
       background: #7e22ce;
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
     #jumpBtn {
       pointer-events: auto;
       touch-action: none;
-      min-width: 126px;
+      min-width: 132px;
       height: 60px;
-      padding: 0 18px;
+      padding: 0 20px;
       border-radius: 16px;
       border: 1px solid #f472b6;
       background: linear-gradient(135deg, #7e22ce, #db2777);
       font-size: 15px;
       font-weight: 800;
       letter-spacing: 0.4px;
-      box-shadow: 0 6px 20px rgba(219, 39, 119, 0.4);
+      box-shadow: 0 8px 24px rgba(219, 39, 119, 0.45);
     }
     #jumpBtn:active, #jumpBtn.active {
       background: linear-gradient(135deg, #9333ea, #ec4899);
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
     #hint {
       position: fixed;
-      bottom: calc(max(16px, env(safe-area-inset-bottom)) + 68px);
+      bottom: calc(max(16px, env(safe-area-inset-bottom)) + 70px);
       left: 50%;
       transform: translateX(-50%);
       font-size: 12px;
-      color: rgba(248, 250, 252, 0.82);
-      background: rgba(14, 5, 32, 0.78);
+      color: rgba(248, 250, 252, 0.85);
+      background: rgba(14, 5, 32, 0.72);
+      backdrop-filter: blur(6px);
       border: 1px solid rgba(244, 114, 182, 0.35);
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
       white-space: nowrap;
       pointer-events: none;
@@ -142,29 +147,30 @@
       display: none;
       align-items: center;
       justify-content: center;
-      background: rgba(6, 2, 18, 0.86);
+      background: rgba(5, 2, 16, 0.84);
+      backdrop-filter: blur(6px);
       padding: 18px;
     }
     .modal-card {
       width: 100%;
       max-width: 350px;
-      background: #14082e;
+      background: linear-gradient(180deg, #1b0b3d, #100626);
       border: 1px solid rgba(244, 114, 182, 0.65);
-      border-radius: 20px;
-      padding: 22px 20px;
+      border-radius: 22px;
+      padding: 24px 20px;
       text-align: center;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
     }
     .modal-card h2 {
       font-size: 22px;
       margin-bottom: 10px;
-      color: #f8fafc;
+      color: #fdf4ff;
     }
     .stats-line {
       font-size: 14px;
       color: #e2e8f0;
       margin-bottom: 18px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
     .stats-line b {
       color: #fff;
@@ -177,6 +183,7 @@
       background: linear-gradient(135deg, #7e22ce, #db2777);
       font-size: 15px;
       font-weight: 800;
+      box-shadow: 0 8px 22px rgba(219, 39, 119, 0.4);
     }
     #restartBtn:active {
       transform: scale(0.98);
@@ -196,25 +203,25 @@
     </div>
   </div>
 
-  <div id="hint">Свайп / ◀ ▶ — 3 линии • Тап / «Прыжок» — прыжок (×2)</div>
+  <div id="hint">Swipe / ◀ ▶ — Lanes • Tap / Jump — Jump (×2)</div>
 
   <div id="controls">
     <div class="move-pad">
-      <button id="leftBtn" class="pad-btn" type="button" aria-label="Влево">◀</button>
-      <button id="rightBtn" class="pad-btn" type="button" aria-label="Вправо">▶</button>
+      <button id="leftBtn" class="pad-btn" type="button" aria-label="Move Left">◀</button>
+      <button id="rightBtn" class="pad-btn" type="button" aria-label="Move Right">▶</button>
     </div>
-    <button id="jumpBtn" type="button">ПРЫЖОК</button>
+    <button id="jumpBtn" type="button">JUMP</button>
   </div>
 
   <div id="gameOverModal">
     <div class="modal-card">
-      <h2>Столкновение с барьером!</h2>
+      <h2>Barrier Hit!</h2>
       <div class="stats-line">
-        Очки: <b id="finalScore">0</b><br />
-        Кристаллов за забег: <b id="runEnergy">0</b><br />
-        Рекорд: <b id="finalBest">0</b> • Всего энергии: <b id="totalEnergy">0</b>
+        Score: <b id="finalScore">0</b><br />
+        Run Crystals: <b id="runEnergy">0</b><br />
+        Best: <b id="finalBest">0</b> • Total Energy: <b id="totalEnergy">0</b>
       </div>
-      <button id="restartBtn" type="button">Снова в путь</button>
+      <button id="restartBtn" type="button">Run Again</button>
     </div>
   </div>
 
@@ -231,8 +238,8 @@
     const finalBestEl = document.getElementById("finalBest");
     const totalEnergyEl = document.getElementById("totalEnergy");
 
-    const STORAGE_BEST = "qyona_3lane_best_v1";
-    const STORAGE_ENERGY = "qyona_3lane_energy_v1";
+    const STORAGE_BEST = "qyona_cosmic_best_v3";
+    const STORAGE_ENERGY = "qyona_cosmic_energy_v3";
 
     let bestScore = Number(localStorage.getItem(STORAGE_BEST) || 0) || 0;
     let totalEnergy = Number(localStorage.getItem(STORAGE_ENERGY) || 0) || 0;
@@ -245,49 +252,48 @@
     let horizonY = 0;
     let bottomY = 0;
 
-    // 3 полосы: -1 (левая), 0 (центр), 1 (правая)
     const player = {
       lane: 0,
       visualLane: 0,
-      lift: 0,      // высота прыжка в пикселях над трассой (0 = на земле)
+      lift: 0,
       vLift: 0,
       jumps: 0,
       maxJumps: 2,
       runPhase: 0
     };
 
-    const stars = Array.from({ length: 60 }, () => ({
+    const stars = Array.from({ length: 85 }, () => ({
       nx: Math.random(),
-      ny: Math.random() * 0.52,
-      r: 0.9 + Math.random() * 2.1,
-      twinkle: Math.random() * Math.PI * 2
+      ny: Math.random() * 0.62,
+      r: 0.8 + Math.random() * 2.2,
+      twinkle: Math.random() * Math.PI * 2,
+      hueShift: Math.random() * 60
     }));
 
-    // z идёт от 1.0 (у горизонта) к 0.0 (у персонажа)
     const items = [];
     const particles = [];
 
     let alive = true;
     let score = 0;
     let runEnergy = 0;
-    let zSpeed = 0.72;
-    let spawnTimer = 0.55;
+    let zSpeed = 0.74;
+    let spawnTimer = 0.5;
     let roadScroll = 0;
+    let cosmosTime = 0;
 
     function resize() {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      horizonY = Math.round(height * 0.27);
-      bottomY = Math.round(height * 0.84);
+      horizonY = Math.round(height * 0.28);
+      bottomY = Math.round(height * 0.83);
     }
 
     resize();
 
-    // Координаты X и ширина трассы на глубине z (0 = у игрока, 1 = горизонт)
     function roadBoundsAtZ(z) {
-      const t = Math.pow(1 - z, 1.35);
-      const topHalfW = Math.max(58, width * 0.13);
-      const botHalfW = Math.min(width * 0.46, 250);
+      const t = Math.pow(1 - z, 1.38);
+      const topHalfW = Math.max(54, width * 0.125);
+      const botHalfW = Math.min(width * 0.46, 255);
       const halfW = topHalfW + (botHalfW - topHalfW) * t;
       const centerX = width * 0.5;
       return {
@@ -295,59 +301,57 @@
         right: centerX + halfW,
         width: halfW * 2,
         centerX,
-        scale: 0.26 + 0.84 * t
+        scale: 0.24 + 0.88 * t
       };
     }
 
     function yAtZ(z) {
-      const t = Math.pow(1 - z, 1.35);
+      const t = Math.pow(1 - z, 1.38);
       return horizonY + (bottomY - horizonY) * t;
     }
 
     function laneToX(laneFloat, z) {
       const b = roadBoundsAtZ(z);
-      const laneSpacing = b.width / 3;
-      return b.centerX + laneFloat * laneSpacing;
+      return b.centerX + laneFloat * (b.width / 3);
     }
 
-    function spawnBurst(x, y, color, count = 12) {
+    function spawnBurst(x, y, color, count = 14) {
       for (let i = 0; i < count; i++) {
         const ang = (Math.PI * 2 * i) / count + Math.random() * 0.35;
-        const spd = 65 + Math.random() * 175;
+        const spd = 70 + Math.random() * 190;
         particles.push({
           x,
           y,
           vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd - 45,
-          life: 0.45 + Math.random() * 0.25,
-          maxLife: 0.7,
+          vy: Math.sin(ang) * spd - 50,
+          life: 0.45 + Math.random() * 0.28,
+          maxLife: 0.73,
           color,
-          r: 2.5 + Math.random() * 3.5
+          r: 2.5 + Math.random() * 3.8
         });
       }
     }
 
     function changeLane(delta) {
       if (!alive) return;
-      const next = Math.max(-1, Math.min(1, player.lane + delta));
-      player.lane = next;
+      player.lane = Math.max(-1, Math.min(1, player.lane + delta));
     }
 
     function jump() {
       if (!alive) return;
       if (player.jumps < player.maxJumps) {
-        player.vLift = player.jumps === 0 ? 520 : 475;
+        player.vLift = player.jumps === 0 ? 530 : 480;
         player.jumps += 1;
         const px = laneToX(player.visualLane, 0.08);
         const py = yAtZ(0.08) - player.lift;
-        spawnBurst(px, py, "#a855f7", 8);
+        spawnBurst(px, py, "#c084fc", 9);
       }
     }
 
     function spawnRow() {
       const lanes = [-1, 0, 1];
       const barrierLane = lanes[Math.floor(Math.random() * lanes.length)];
-      const tall = Math.random() < 0.45;
+      const tall = Math.random() < 0.42;
 
       items.push({
         type: "barrier",
@@ -357,12 +361,11 @@
         passed: false
       });
 
-      // Фиолетовый кристалл с тёмно-розовой энергией на другой полосе или над барьером
       const freeLanes = lanes.filter((l) => l !== barrierLane);
       const orbLane = Math.random() < 0.25
         ? barrierLane
         : freeLanes[Math.floor(Math.random() * freeLanes.length)];
-      const highOrb = orbLane === barrierLane || Math.random() < 0.4;
+      const highOrb = orbLane === barrierLane || Math.random() < 0.42;
 
       items.push({
         type: "crystal",
@@ -378,7 +381,7 @@
       alive = true;
       score = 0;
       runEnergy = 0;
-      zSpeed = 0.72;
+      zSpeed = 0.74;
       spawnTimer = 0.45;
       items.length = 0;
       particles.length = 0;
@@ -398,8 +401,8 @@
       if (!alive) return;
       alive = false;
       const px = laneToX(player.visualLane, 0.08);
-      const py = yAtZ(0.08) - player.lift - 24;
-      spawnBurst(px, py, "#ec4899", 20);
+      const py = yAtZ(0.08) - player.lift - 26;
+      spawnBurst(px, py, "#ec4899", 22);
 
       if (score > bestScore) {
         bestScore = score;
@@ -418,7 +421,6 @@
 
     window.addEventListener("resize", resize);
 
-    // Кнопки
     const leftBtn = document.getElementById("leftBtn");
     const rightBtn = document.getElementById("rightBtn");
     const jumpBtn = document.getElementById("jumpBtn");
@@ -440,472 +442,5 @@
 
     rightBtn.addEventListener("pointerdown", (e) => {
       e.preventDefault();
-      e.stopPropagation();
-      rightBtn.classList.add("active");
-      changeLane(1);
-    });
-    const releaseRight = (e) => {
-      e.stopPropagation();
-      rightBtn.classList.remove("active");
-    };
-    rightBtn.addEventListener("pointerup", releaseRight);
-    rightBtn.addEventListener("pointercancel", releaseRight);
-    rightBtn.addEventListener("pointerleave", releaseRight);
-
-    jumpBtn.addEventListener("pointerdown", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      jumpBtn.classList.add("active");
-      jump();
-    });
-    const releaseJump = (e) => {
-      e.stopPropagation();
-      jumpBtn.classList.remove("active");
-    };
-    jumpBtn.addEventListener("pointerup", releaseJump);
-    jumpBtn.addEventListener("pointercancel", releaseJump);
-    jumpBtn.addEventListener("pointerleave", releaseJump);
-
-    restartBtn.addEventListener("pointerdown", (e) => {
-      e.preventDefault();
-      resetGame();
-    });
-
-    // Сенсор: свайп влево/вправо по полосам, быстрый тап — прыжок
-    let touchActive = false;
-    let startX = 0;
-    let startY = 0;
-    let startTime = 0;
-    let swiped = false;
-
-    canvas.addEventListener("pointerdown", (e) => {
-      if (!alive) return;
-      e.preventDefault();
-      canvas.setPointerCapture(e.pointerId);
-      touchActive = true;
-      startX = e.clientX;
-      startY = e.clientY;
-      startTime = performance.now();
-      swiped = false;
-    });
-
-    canvas.addEventListener("pointermove", (e) => {
-      if (!touchActive || !alive || swiped) return;
-      e.preventDefault();
-      const dx = e.clientX - startX;
-      if (Math.abs(dx) > 26) {
-        swiped = true;
-        changeLane(dx > 0 ? 1 : -1);
-      }
-    });
-
-    canvas.addEventListener("pointerup", (e) => {
-      if (!touchActive) return;
-      const dtMs = performance.now() - startTime;
-      const distX = Math.abs(e.clientX - startX);
-      const distY = Math.abs(e.clientY - startY);
-      touchActive = false;
-
-      if (alive && !swiped && dtMs < 270 && distX < 20 && distY < 26) {
-        jump();
-      }
-    });
-
-    canvas.addEventListener("pointercancel", () => {
-      touchActive = false;
-    });
-
-    // Клавиатура для теста
-    window.addEventListener("keydown", (e) => {
-      if (e.code === "Space" || e.code === "ArrowUp" || e.key.toLowerCase() === "w") {
-        e.preventDefault();
-        if (alive) jump();
-        else resetGame();
-      } else if (e.code === "ArrowLeft" || e.key.toLowerCase() === "a") {
-        changeLane(-1);
-      } else if (e.code === "ArrowRight" || e.key.toLowerCase() === "d") {
-        changeLane(1);
-      }
-    });
-
-    let lastTime = performance.now();
-
-    function update(dt) {
-      if (!alive) {
-        for (let i = particles.length - 1; i >= 0; i--) {
-          const p = particles[i];
-          p.x += p.vx * dt;
-          p.y += p.vy * dt;
-          p.vy += 400 * dt;
-          p.life -= dt;
-          if (p.life <= 0) particles.splice(i, 1);
-        }
-        return;
-      }
-
-      zSpeed = Math.min(1.42, zSpeed + dt * 0.022);
-      roadScroll = (roadScroll + zSpeed * dt * 0.35) % 0.25;
-      player.runPhase += dt * (11 + zSpeed * 6);
-
-      // Плавное перестроение между полосами
-      player.visualLane += (player.lane - player.visualLane) * Math.min(1, dt * 15);
-
-      // Прыжок
-      if (player.lift > 0 || player.vLift !== 0) {
-        player.vLift -= 1360 * dt;
-        player.lift += player.vLift * dt;
-        if (player.lift <= 0) {
-          player.lift = 0;
-          player.vLift = 0;
-          player.jumps = 0;
-        }
-      }
-
-      // Спавн рядов
-      spawnTimer -= dt;
-      if (spawnTimer <= 0) {
-        spawnRow();
-        spawnTimer = Math.max(0.55, 1.05 - (zSpeed - 0.72) * 0.55) + Math.random() * 0.25;
-      }
-
-      // Зона игрока у переднего края трассы
-      const playerZ = 0.08;
-      const playerBottom = yAtZ(playerZ) - player.lift;
-      const playerTop = playerBottom - 56;
-
-      for (let i = items.length - 1; i >= 0; i--) {
-        const it = items[i];
-        it.z -= zSpeed * dt;
-
-        const sameLane = Math.abs(it.lane - player.visualLane) < 0.36;
-        const nearPlayer = it.z <= 0.14 && it.z >= 0.01;
-
-        if (it.type === "barrier") {
-          if (!it.passed && it.z < playerZ - 0.04) {
-            it.passed = true;
-            score += 1;
-            scoreEl.textContent = score;
-          }
-
-          if (sameLane && nearPlayer) {
-            const b = roadBoundsAtZ(it.z);
-            const bH = (it.tall ? 54 : 34) * b.scale;
-            const bBottom = yAtZ(it.z);
-            const bTop = bBottom - bH;
-
-            if (playerBottom > bTop + 6 && playerTop < bBottom - 4) {
-              triggerGameOver();
-              break;
-            }
-          }
-        } else if (it.type === "crystal") {
-          if (!it.collected && sameLane && it.z <= 0.17 && it.z >= 0.01) {
-            const b = roadBoundsAtZ(it.z);
-            const orbY = yAtZ(it.z) - (it.high ? 58 : 24) * b.scale;
-            const orbRadius = 22 * b.scale;
-            const pMidY = (playerTop + playerBottom) * 0.5;
-
-            if (Math.abs(pMidY - orbY) < orbRadius + 28) {
-              it.collected = true;
-              runEnergy += 1;
-              totalEnergy += 1;
-              score += 2;
-              energyEl.textContent = totalEnergy;
-              scoreEl.textContent = score;
-              const cx = laneToX(it.lane, it.z);
-              spawnBurst(cx, orbY, "#db2777", 12);
-              spawnBurst(cx, orbY, "#a855f7", 7);
-              items.splice(i, 1);
-              continue;
-            }
-          }
-        }
-
-        if (it.z < -0.06) {
-          items.splice(i, 1);
-        }
-      }
-
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx * dt;
-        p.y += p.vy * dt;
-        p.vy += 400 * dt;
-        p.life -= dt;
-        if (p.life <= 0) particles.splice(i, 1);
-      }
-    }
-
-    function drawRoad() {
-      // Космос и звёзды
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY + 20);
-      skyGrad.addColorStop(0, "#050212");
-      skyGrad.addColorStop(1, "#1b0938");
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, width, bottomY + 30);
-
-      const now = performance.now() * 0.003;
-      for (const s of stars) {
-        const alpha = 0.4 + 0.5 * Math.sin(now + s.twinkle);
-        ctx.fillStyle = `rgba(244, 214, 255, ${alpha.toFixed(2)})`;
-        ctx.beginPath();
-        ctx.arc(s.nx * width, s.ny * height, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Полотно трассы
-      const topB = roadBoundsAtZ(1);
-      const botB = roadBoundsAtZ(0);
-
-      ctx.fillStyle = "#120729";
-      ctx.beginPath();
-      ctx.moveTo(topB.left, horizonY);
-      ctx.lineTo(topB.right, horizonY);
-      ctx.lineTo(botB.right, bottomY);
-      ctx.lineTo(botB.left, bottomY);
-      ctx.closePath();
-      ctx.fill();
-
-      // Разделители 3 полос
-      for (const offset of [-1.5, -0.5, 0.5, 1.5]) {
-        const isEdge = Math.abs(offset) === 1.5;
-        ctx.strokeStyle = isEdge ? "#e879f9" : "rgba(192, 132, 252, 0.36)";
-        ctx.lineWidth = isEdge ? 3 : 2;
-        ctx.beginPath();
-        ctx.moveTo(topB.centerX + offset * (topB.width / 3), horizonY);
-        ctx.lineTo(botB.centerX + offset * (botB.width / 3), bottomY);
-        ctx.stroke();
-      }
-
-      // Поперечные линии движения вперёд
-      for (let k = 0; k < 6; k++) {
-        const z = ((k * 0.2 + roadScroll) % 1.0);
-        if (z < 0.03) continue;
-        const b = roadBoundsAtZ(z);
-        const y = yAtZ(z);
-        ctx.strokeStyle = `rgba(168, 85, 247, ${(0.12 + (1 - z) * 0.35).toFixed(2)})`;
-        ctx.lineWidth = 1 + (1 - z) * 2;
-        ctx.beginPath();
-        ctx.moveTo(b.left, y);
-        ctx.lineTo(b.right, y);
-        ctx.stroke();
-      }
-
-      // Нижняя площадка под ногами
-      ctx.fillStyle = "#080316";
-      ctx.fillRect(0, bottomY, width, height - bottomY);
-    }
-
-    function drawBarrier(it) {
-      const b = roadBoundsAtZ(it.z);
-      const xCenter = laneToX(it.lane, it.z);
-      const yBase = yAtZ(it.z);
-      const w = 44 * b.scale;
-      const h = (it.tall ? 54 : 34) * b.scale;
-
-      ctx.save();
-      ctx.fillStyle = "#e11d48";
-      ctx.fillRect(xCenter - w * 0.5, yBase - h, w, h);
-
-      ctx.strokeStyle = "#fda4af";
-      ctx.lineWidth = Math.max(1.5, 2.5 * b.scale);
-      ctx.strokeRect(xCenter - w * 0.5, yBase - h, w, h);
-
-      // Предупреждающая полоса
-      ctx.fillStyle = "#fbbf24";
-      ctx.fillRect(xCenter - w * 0.36, yBase - h + 6 * b.scale, w * 0.72, 6 * b.scale);
-      ctx.restore();
-    }
-
-    function drawCrystal(it) {
-      if (it.collected) return;
-      const b = roadBoundsAtZ(it.z);
-      const x = laneToX(it.lane, it.z);
-      const bob = Math.sin(performance.now() * 0.006 + it.phase) * 5 * b.scale;
-      const y = yAtZ(it.z) - (it.high ? 58 : 24) * b.scale + bob;
-      const r = 16 * b.scale;
-
-      ctx.save();
-      // Тёмно-розовая энергия вокруг кристалла
-      const glow = ctx.createRadialGradient(x, y, r * 0.2, x, y, r * 2.3);
-      glow.addColorStop(0, "rgba(219, 39, 119, 0.78)");
-      glow.addColorStop(0.55, "rgba(157, 23, 77, 0.36)");
-      glow.addColorStop(1, "rgba(157, 23, 77, 0)");
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(x, y, r * 2.3, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Фиолетовый кристалл
-      ctx.fillStyle = "#9333ea";
-      ctx.strokeStyle = "#f472b6";
-      ctx.lineWidth = Math.max(1.5, 2.2 * b.scale);
-      ctx.beginPath();
-      ctx.moveTo(x, y - r * 1.25);
-      ctx.lineTo(x + r * 0.85, y);
-      ctx.lineTo(x, y + r * 1.25);
-      ctx.lineTo(x - r * 0.85, y);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Внутренний блик
-      ctx.fillStyle = "#e9d5ff";
-      ctx.beginPath();
-      ctx.moveTo(x, y - r * 0.65);
-      ctx.lineTo(x + r * 0.35, y);
-      ctx.lineTo(x, y + r * 0.3);
-      ctx.lineTo(x - r * 0.35, y);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-    }
-
-    // Персонаж QYONA в стиле примера: фиолетовый герой в чёрном космическом костюме
-    // с фиолетовой буквой Q по центру, на груди/спереди и на спине/ранце
-    function drawQyona() {
-      const z = 0.08;
-      const b = roadBoundsAtZ(z);
-      const x = laneToX(player.visualLane, z);
-      const groundAtPlayer = yAtZ(z);
-      const y = groundAtPlayer - player.lift;
-      const s = b.scale * 1.15;
-      const tilt = (player.lane - player.visualLane) * 0.22;
-      const stride = Math.sin(player.runPhase) * 7 * s;
-
-      // Тень на трассе
-      const shadowScale = Math.max(0.35, 1 - player.lift / 220);
-      ctx.fillStyle = "rgba(8, 2, 20, 0.65)";
-      ctx.beginPath();
-      ctx.ellipse(x, groundAtPlayer + 2, 24 * s * shadowScale, 7 * s * shadowScale, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(tilt);
-
-      // Фиолетовый плащ за спиной
-      ctx.fillStyle = "#6b21a8";
-      ctx.beginPath();
-      ctx.moveTo(-14 * s, -34 * s);
-      ctx.lineTo(14 * s, -34 * s);
-      ctx.lineTo(22 * s, -8 * s + Math.cos(player.runPhase) * 3 * s);
-      ctx.lineTo(-22 * s, -8 * s - Math.cos(player.runPhase) * 3 * s);
-      ctx.closePath();
-      ctx.fill();
-
-      // Рюкзак/спина с фиолетовой буквой Q
-      ctx.fillStyle = "#18181b";
-      ctx.strokeStyle = "#a855f7";
-      ctx.lineWidth = 1.8 * s;
-      ctx.beginPath();
-      ctx.roundRect(-13 * s, -39 * s, 26 * s, 16 * s, 5 * s);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = "#c084fc";
-      ctx.font = `900 ${Math.round(11 * s)}px sans-serif`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("Q", 0, -31 * s);
-
-      // Ноги в чёрном костюме
-      ctx.strokeStyle = "#09090b";
-      ctx.lineWidth = 7 * s;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(-8 * s, -15 * s);
-      ctx.lineTo(-8 * s, -2 * s + stride * 0.5);
-      ctx.moveTo(8 * s, -15 * s);
-      ctx.lineTo(8 * s, -2 * s - stride * 0.5);
-      ctx.stroke();
-
-      // Чёрный космический костюм (торс)
-      ctx.fillStyle = "#0f0f14";
-      ctx.strokeStyle = "#9333ea";
-      ctx.lineWidth = 1.6 * s;
-      ctx.beginPath();
-      ctx.roundRect(-15 * s, -33 * s, 30 * s, 21 * s, 7 * s);
-      ctx.fill();
-      ctx.stroke();
-
-      // Фиолетовая буква Q по центру корпуса (спереди/в центре)
-      ctx.fillStyle = "#c084fc";
-      ctx.font = `900 ${Math.round(13 * s)}px sans-serif`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("Q", 0, -22.5 * s);
-
-      // Фиолетовая голова и антенны
-      ctx.fillStyle = "#a855f7";
-      ctx.beginPath();
-      ctx.arc(0, -45 * s, 13.5 * s, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Антенны
-      ctx.strokeStyle = "#c084fc";
-      ctx.lineWidth = 2.2 * s;
-      ctx.beginPath();
-      ctx.moveTo(-7 * s, -56 * s);
-      ctx.lineTo(-13 * s, -68 * s);
-      ctx.moveTo(7 * s, -56 * s);
-      ctx.lineTo(13 * s, -68 * s);
-      ctx.stroke();
-
-      ctx.fillStyle = "#f472b6";
-      ctx.beginPath();
-      ctx.arc(-13 * s, -68 * s, 3.2 * s, 0, Math.PI * 2);
-      ctx.arc(13 * s, -68 * s, 3.2 * s, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Глаза
-      ctx.fillStyle = "#1e1b4b";
-      ctx.beginPath();
-      ctx.arc(-5 * s, -45 * s, 3.3 * s, 0, Math.PI * 2);
-      ctx.arc(5 * s, -45 * s, 3.3 * s, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath();
-      ctx.arc(-6 * s, -46.2 * s, 1.3 * s, 0, Math.PI * 2);
-      ctx.arc(4 * s, -46.2 * s, 1.3 * s, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.restore();
-    }
-
-    function draw() {
-      drawRoad();
-
-      // Рисуем объекты от дальних к ближним
-      const sorted = [...items].sort((a, b) => b.z - a.z);
-      for (const it of sorted) {
-        if (it.type === "barrier") drawBarrier(it);
-        else drawCrystal(it);
-      }
-
-      drawQyona();
-
-      // Частицы энергии и столкновений
-      for (const p of particles) {
-        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-    }
-
-    function loop(now) {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
-      lastTime = now;
-      update(dt);
-      draw();
-      requestAnimationFrame(loop);
-    }
-
-    requestAnimationFrame(loop);
-  </script>
-</body>
-</html>
+      e.stopPropagation
+    
