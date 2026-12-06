@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>QYONA Cosmic Runner 3D</title>
+  <style>
+    :root {
+      --bg-deep: #060212;
+      --panel-bg: rgba(17, 8, 38, 0.84);
+      --panel-border: rgba(192, 132, 252, 0.45);
+      --purple: #9333ea;
+      --purple-light: #d8b4fe;
+      --gold: #fbbf24;
+      --gold-soft: #fde68a;
+      --danger: #fb7185;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 18%, #290e5c 0%, #09031a 55%, #04010c 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--text);
+      touch-action: none;
+    }
+
+    #game-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    #hud {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 6;
+      display: none;
+      padding: max(14px, env(safe-area-inset-top)) 16px 10px;
+      pointer-events: none;
+    }
+
+    .hud-bar {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hud-box {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 15px;
+      padding: 8px 13px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .score-num {
+      color: var(--gold);
+      font-size: 18px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lives-row {
+      display: flex;
+      gap: 5px;
+      font-size: 17px;
+    }
+
+    .life-icon.lost {
+      opacity: 0.22;
+      filter: grayscale(1);
+      transform: scale(0.88);
+    }
+
+    #touch-hint {
+      position: fixed;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      display: none;
+      pointer-events: none;
+      background: rgba(16, 7, 36, 0.72);
+      border: 1px solid rgba(216, 180, 254, 0.35);
+      backdrop-filter: blur(8px);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .screen {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: radial-gradient(circle at 50% 25%, rgba(59, 17, 122, 0.52), rgba(5, 2, 14, 0.84));
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      overflow-y: auto;
+    }
+
+    .panel {
+      width: 100%;
+      max-width: 430px;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 26px;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.75), 0 0 42px rgba(147, 51, 234, 0.28);
+    }
+
+    .brand-q {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #a855f7, #4c1d95);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 33px;
+      font-weight: 900;
+      color: var(--gold-soft);
+      box-shadow: 0 0 28px rgba(168, 85, 247, 0.65);
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      background: linear-gradient(180deg, #ffffff 0%, #e9d5ff 65%, #fde68a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .desc {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .input-wrap {
+      margin-bottom: 12px;
+    }
+
+    .pilot-input {
+      width: 100%;
+      background: rgba(8, 3, 20, 0.92);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      border-radius: 14px;
+      padding: 11px 14px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .pilot-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.22);
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 16px;
+      padding: 13px 14px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-run {
+      background: linear-gradient(135deg, #a855f7 0%, #6d28d9 100%);
+      color: #fff;
+      border: 1px solid rgba(253, 230, 138, 0.55);
+      box-shadow: 0 10px 26px rgba(126, 34, 206, 0.55);
+    }
+
+    .btn-ghost {
+      background: rgba(29, 14, 62, 0.9);
+      color: #f3e8ff;
+      border: 1px solid rgba(192, 132, 252, 0.35);
+    }
+
+    .btn-wide {
+      width: 100%;
+      margin-bottom: 14px;
+    }
+
+    .board {
+      background: rgba(9, 4, 22, 0.84);
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      border-radius: 18px;
+      padding: 13px;
+      text-align: left;
+    }
+
+    .board-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 9px;
+    }
+
+    .board-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--purple-light);
+      text-transform: uppercase;
+    }
+
+    .board-live {
+      font-size: 11px;
+      font-weight: 800;
+      color: #4ade80;
+    }
+
+    .board-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 205px;
+      overflow-y: auto;
+    }
+
+    .board-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(36, 17, 74, 0.65);
+      border: 1px solid rgba(192, 132, 252, 0.16);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .board-row.highlight {
+      border-color: var(--gold);
+      background: rgba(88, 28, 135, 0.58);
+    }
+
+    .rank-badge {
+      color: var(--gold-soft);
+      margin-right: 7px;
+    }
+
+    .pts-badge {
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0 15px;
+    }
+
+    .summary-cell {
+      background: rgba(11, 5, 26, 0.88);
+      border: 1px solid rgba(192, 132, 252, 0.25);
+      border-radius: 14px;
+      padding: 10px 6px;
+    }
+
+    .summary-val {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .summary-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <div id="hud">
+    <div class="hud-bar">
+      <div class="hud-box">
+        <span>⚡</span>
+        <span class="score-num" id="hud-score">0</span>
+      </div>
+      <div class="hud-box">
+        <span>💠</span>
+        <span id="hud-crystals">0</span>
+      </div>
+      <div class="hud-box">
+        <div class="lives-row" id="hud-lives">
+          <span class="life-icon">💜</span>
+          <span class="life-icon">💜</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="touch-hint">Swipe Left/Right to steer • Swipe Up to jump</div>
+
+  <div class="screen" id="start-screen">
+    <div class="panel">
+      <div class="brand-q">Q</div>
+      <h1>QYONA Cosmic Runner</h1>
+      <p class="desc">
+        Sprint through the glowing QYONA tunnel, jump over barriers, collect energy crystals (<strong>+10</strong>), and outrun the guardian drone. <strong>2 lives</strong>!
+      </p>
+
+      <div class="input-wrap">
+        <input
+          id="pilot-input"
+          class="pilot-input"
+          type="text"
+          maxlength="18"
+          placeholder="Your Explorer Name..."
+        />
+      </div>
+
+      <div class="actions">
+        <button id="start-btn" class="btn btn-run" type="button">Start Run ⚡</button>
+        <button id="sync-btn" class="btn btn-ghost" type="button">Top Players 🏆</button>
+      </div>
+
+      <div class="board">
+        <div class="board-top">
+          <span class="board-title">ONLINE LEADERBOARD</span>
+          <span class="board-live" id="lb-live-start">● ONLINE</span>
+        </div>
+        <div class="board-list" id="start-board-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen hidden" id="end-screen">
+    <div class="panel">
+      <div class="brand-q">Q</div>
+      <h1>Run Complete</h1>
+      <p class="desc">Your score has been posted to the online QYONA explorers board.</p>
+
+      <div class="summary-grid">
+        <div class="summary-cell">
+          <div class="summary-val" id="end-score">0</div>
+          <div class="summary-lbl">Score</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-val" id="end-crystals">0</div>
+          <div class="summary-lbl">Energy</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-val" id="end-dist">0m</div>
+          <div class="summary-lbl">Distance</div>
+        </div>
+      </div>
+
+      <button id="again-btn" class="btn btn-run btn-wide" type="button">Run Again ⚡</button>
+
+      <div class="board">
+        <div class="board-top">
+          <span class="board-title">ONLINE LEADERBOARD</span>
+          <span class="board-live" id="lb-live-end">● ONLINE</span>
+        </div>
+        <div class="board-list" id="end-board-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    (function () {
+      const BOARD_KEY = "qyona_cosmic_runner_online_v1";
+      const BOARD_URL = "https://kvdb.io/A9xQyonaSector2026/" + BOARD_KEY;
+      const LOCAL_BOARD_KEY = "qyona_runner_local_scores_v1";
+      const NAME_STORAGE_KEY = "qyona_runner_explorer_name_v1";
+
+      const SEED_SCORES = [
+        { name: "QYONA Nova", score: 260 },
+        { name: "Astral Scout", score: 180 },
+        { name: "Void Walker", score: 120 },
+        { name: "Star Hopper", score: 60 }
+      ];
+
+      function cleanName(raw) {
+        const s = String(raw || "").trim().replace(/[<>]/g, "").slice(0, 18);
+        return s || "Runner_" + Math.floor(100 + Math.random() * 900);
+      }
+
+      function readLocalBoard() {
+        try {
+          const data = JSON.parse(localStorage.getItem(LOCAL_BOARD_KEY) || "null");
+          if (Array.isArray(data) && data.length) return data;
+        } catch (e) {}
+        return [...SEED_SCORES];
+      }
+
+      function writeLocalBoard(list) {
+        try {
+          localStorage.setItem(LOCAL_BOARD_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      function combineBoards(a, b) {
+        const map = new Map();
+        [...a, ...b].forEach((row) => {
+          if (!row || !row.name) return;
+          const name = cleanName(row.name);
+          const score = Math.max(0, Math.floor(Number(row.score) || 0));
+          const key = name.toLowerCase();
+          const prev = map.get(key);
+          if (!prev || score > prev.score) {
+            map.set(key, { name, score });
+          }
+        });
+        return Array.from(map.values())
+          .sort((x, y) => y.score - x.score)
+          .slice(0, 12);
+      }
+
+      async function loadOnlineBoard() {
+        const local = readLocalBoard();
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 3000);
+          const resp = await fetch(BOARD_URL, {
+            method: "GET",
+            headers: { Accept: "application/json" },
+            signal: ctrl.signal
+          });
+          clearTimeout(t);
+          if (resp.ok) {
+            const remote = await resp.json();
+            if (Array.isArray(remote)) {
+              const merged = combineBoards(remote, local);
+              writeLocalBoard(merged);
+              markOnlineStatus(true);
+              return merged;
+            }
+          }
+        } catch (e) {}
+        markOnlineStatus(false);
+        return combineBoards(local, SEED_SCORES);
+      }
+
+      async function publishScore(name, score) {
+        const current = await loadOnlineBoard();
+        const next = combineBoards(current, [{ name, score }]);
+        writeLocalBoard(next);
+        try {
+          await fetch(BOARD_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(next)
+          });
+          markOnlineStatus(true);
+        } catch (e) {
+          markOnlineStatus(false);
+        }
+        return next;
+      }
+
+      function markOnlineStatus(online) {
+        const label = online ? "● ONLINE" : "● CACHED";
+        const col = online ? "#4ade80" : "#fbbf24";
+        ["lb-live-start", "lb-live-end"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.textContent = label;
+            el.style.color = col;
+          }
+        });
+      }
+
+      function paintBoard(list, targetId, activePlayer) {
+        const box = document.getElementById(targetId);
+        if (!box) return;
+        box.innerHTML = "";
+        list.slice(0, 6).forEach((entry, idx) => {
+          const div = document.createElement("div");
+          const isYou = activePlayer && entry.name.toLowerCase() === activePlayer.toLowerCase();
+          div.className = "board-row" + (isYou ? " highlight" : "");
+          div.innerHTML = `
+            <div><span class="rank-badge">#${idx + 1}</span>${escapeText(entry.name)}</div>
+            <div class="pts-badge">${entry.score} pts</div>
+          `;
+          box.appendChild(div);
+        });
+      }
+
+      function escapeText(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      let actx = null;
+      function sfx(f1, f2, dur, wave = "sine", gainVal = 0.08) {
+        try {
+          if (!actx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            actx = new AC();
+          }
+          if (actx.state === "suspended") actx.resume();
+          const osc = actx.createOscillator();
+          const g = actx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(f1, actx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(Math.max(25, f2), actx.currentTime + dur);
+          g.gain.setValueAtTime(gainVal, actx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+          osc.connect(g);
+          g.connect(actx.destination);
+          osc.start();
+          osc.stop(actx.currentTime + dur);
+        } catch (e) {}
+      }
+
+      function makeLimb(radius, height, material) {
+        const group = new THREE.Group();
+        const cyl = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, height, 12), material);
+        const topCap = new THREE.Mesh(new THREE.SphereGeometry(radius, 12, 10), material);
+        topCap.position.y = height * 0.5;
+        const botCap = new THREE.Mesh(new THREE.SphereGeometry(radius, 12, 10), material);
+        botCap.position.y = -height * 0.5;
+        group.add(cyl, topCap, botCap);
+        return group;
+      }
+
+      const canvas = document.getElementById("game-canvas");
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(dpr);
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x09021d, 0.014);
+
+      const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 220);
+      camera.position.set(0, 4.35, 9.6);
+      camera.lookAt(0, 1.35, -12);
+
+      scene.add(new THREE.HemisphereLight(0xe9d5ff, 0x2e1065, 1.15));
+
+      const keyLight = new THREE.DirectionalLight(0xfef08a, 1.75);
+      keyLight.position.set(7, 16, 9);
+      scene.add(keyLight);
+
+      const purpleRim = new THREE.PointLight(0xc084fc, 3.2, 48);
+      purpleRim.position.set(-4.5, 4, 2);
+      scene.add(purpleRim);
+
+      const goldAccent = new THREE.PointLight(0xfbbf24, 2.4, 42);
+      goldAccent.position.set(4.5, 3.2, -12);
+      scene.add(goldAccent);
+
+      function makeTrackTexture() {
+        const c = document.createElement("canvas");
+        c.width = 512;
+        c.height = 512;
+        const ctx = c.getContext("2d");
+
+        const grad = ctx.createLinearGradient(0, 0, 512, 0);
+        grad.addColorStop(0, "#14072b");
+        grad.addColorStop(0.5, "#2b105c");
+        grad.addColorStop(1, "#14072b");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 512);
+
+        ctx.strokeStyle = "rgba(192, 132, 252, 0.28)";
+        ctx.lineWidth = 3;
+        for (let y = 0; y < 512; y += 64) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(512, y);
+          ctx.stroke();
+        }
+
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.35)";
+        ctx.lineWidth = 4;
+        [170, 342].forEach((x) => {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, 512);
+          ctx.stroke();
+        });
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(1, 24);
+        return tex;
+      }
+
+      const LANES = [-2.6, 0, 2.6];
+      const trackTex = makeTrackTexture();
+      const trackMat = new THREE.MeshStandardMaterial({
+        map: trackTex,
+        emissive: 0x2e1065,
+        emissiveIntensity: 0.45,
+        metalness: 0.65,
+        roughness: 0.25
+      });
+      const trackFloor = new THREE.Mesh(new THREE.BoxGeometry(9.4, 0.36, 140), trackMat);
+      trackFloor.position.set(0, -0.2, -50);
+      scene.add(trackFloor);
+
+      const railMat = new THREE.MeshBasicMaterial({ color: 0xd8b4fe });
+      [-3.95, -1.3, 1.3, 3.95].forEach((rx) => {
+        const rail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 140), railMat);
+        rail.position.set(rx, 0.0, -50);
+        scene.add(rail);
+      });
+
+      const planetGroup = new THREE.Group();
+      const planetMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(14, 28, 28),
+        new THREE.MeshStandardMaterial({
+          color: 0x581c87,
+          emissive: 0x2e1065,
+          emissiveIntensity: 0.55,
+          roughness: 0.45,
+          metalness: 0.3
+        })
+      );
+      planetGroup.add(planetMesh);
+
+      const planetRing = new THREE.Mesh(
+        new THREE.TorusGeometry(21, 0.55, 10, 48),
+        new THREE.MeshStandardMaterial({
+          color: 0xfbbf24,
+          emissive: 0xb45309,
+          emissiveIntensity: 0.35,
+          metalness: 0.75,
+          roughness: 0.25
+        })
+      );
+      planetRing.rotation.x = Math.PI * 0.38;
+      planetRing.rotation.y = 0.25;
+      planetGroup.add(planetRing);
+      planetGroup.position.set(16, 14, -125);
+      scene.add(planetGroup);
+
+      const tunnelRings = [];
+      const ringCount = 14;
+      for (let i = 0; i < ringCount; i++) {
+        const isGold = i % 3 =
