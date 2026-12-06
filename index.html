@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>QYONA Cosmic Frontier</title>
+  <title>QYONA Cosmic Frontier — 2.5D</title>
   <style>
     * {
       box-sizing: border-box;
@@ -16,7 +16,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #060214;
+      background: #040110;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: #f8fafc;
       touch-action: none;
@@ -31,40 +31,47 @@
     }
     #hud {
       position: fixed;
-      top: 12px;
+      top: max(12px, env(safe-area-inset-top));
       left: 12px;
       right: 12px;
       display: flex;
-      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
+      justify-content: space-between;
       z-index: 5;
       pointer-events: none;
     }
     .hud-group {
       display: flex;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .pill {
-      background: rgba(18, 8, 42, 0.9);
-      border: 1px solid rgba(192, 132, 252, 0.55);
-      border-radius: 12px;
-      padding: 7px 12px;
+      background: rgba(14, 6, 34, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      border-radius: 14px;
+      padding: 8px 13px;
       font-size: 14px;
       font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
     }
     .pill.energy {
-      border-color: rgba(244, 114, 182, 0.75);
+      border-color: rgba(244, 114, 182, 0.65);
       color: #fbcfe8;
     }
     .pill.best {
-      border-color: rgba(251, 191, 36, 0.65);
+      border-color: rgba(251, 191, 36, 0.55);
       color: #fde68a;
     }
     #controls {
       position: fixed;
       left: 14px;
       right: 14px;
-      bottom: 16px;
+      bottom: max(16px, env(safe-area-inset-bottom));
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
@@ -76,50 +83,58 @@
       display: flex;
       gap: 10px;
       pointer-events: auto;
+      touch-action: none;
     }
     button {
       font-family: inherit;
       color: #fff;
       cursor: pointer;
+      touch-action: manipulation;
     }
     .pad-btn {
-      width: 58px;
-      height: 58px;
-      border-radius: 15px;
-      border: 1px solid rgba(192, 132, 252, 0.6);
-      background: rgba(26, 11, 60, 0.92);
+      width: 60px;
+      height: 60px;
+      border-radius: 17px;
+      border: 1px solid rgba(192, 132, 252, 0.52);
+      background: rgba(20, 8, 52, 0.84);
+      backdrop-filter: blur(10px);
       font-size: 20px;
       font-weight: 800;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
     }
-    .pad-btn:active {
+    .pad-btn:active, .pad-btn.active {
       background: #7e22ce;
       transform: scale(0.95);
     }
     #jumpBtn {
       pointer-events: auto;
-      min-width: 126px;
-      height: 58px;
-      padding: 0 18px;
-      border-radius: 15px;
+      touch-action: none;
+      min-width: 134px;
+      height: 60px;
+      padding: 0 22px;
+      border-radius: 17px;
       border: 1px solid #f472b6;
-      background: #9333ea;
+      background: linear-gradient(135deg, #7e22ce, #db2777);
       font-size: 15px;
       font-weight: 800;
+      letter-spacing: 0.6px;
+      box-shadow: 0 10px 26px rgba(219, 39, 119, 0.45);
     }
-    #jumpBtn:active {
-      background: #db2777;
+    #jumpBtn:active, #jumpBtn.active {
+      background: linear-gradient(135deg, #9333ea, #ec4899);
       transform: scale(0.96);
     }
     #hint {
       position: fixed;
-      bottom: 84px;
+      bottom: calc(max(16px, env(safe-area-inset-bottom)) + 70px);
       left: 50%;
       transform: translateX(-50%);
       font-size: 12px;
-      color: rgba(248, 250, 252, 0.85);
-      background: rgba(14, 5, 32, 0.8);
-      border: 1px solid rgba(244, 114, 182, 0.35);
-      padding: 5px 12px;
+      color: rgba(248, 250, 252, 0.84);
+      background: rgba(12, 4, 30, 0.68);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(244, 114, 182, 0.3);
+      padding: 5px 13px;
       border-radius: 999px;
       white-space: nowrap;
       pointer-events: none;
@@ -132,39 +147,45 @@
       display: none;
       align-items: center;
       justify-content: center;
-      background: rgba(5, 2, 16, 0.86);
+      background: rgba(4, 1, 14, 0.82);
+      backdrop-filter: blur(8px);
       padding: 18px;
     }
     .modal-card {
       width: 100%;
-      max-width: 340px;
-      background: #160934;
-      border: 1px solid rgba(244, 114, 182, 0.65);
-      border-radius: 20px;
-      padding: 22px 18px;
+      max-width: 350px;
+      background: linear-gradient(180deg, rgba(31, 12, 68, 0.96), rgba(13, 5, 32, 0.98));
+      border: 1px solid rgba(244, 114, 182, 0.6);
+      border-radius: 24px;
+      padding: 24px 20px;
       text-align: center;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.8);
     }
     .modal-card h2 {
       font-size: 22px;
       margin-bottom: 10px;
+      color: #fdf4ff;
     }
     .stats-line {
       font-size: 14px;
       color: #e2e8f0;
       margin-bottom: 18px;
-      line-height: 1.65;
+      line-height: 1.7;
+    }
+    .stats-line b {
+      color: #fff;
     }
     #restartBtn {
       width: 100%;
-      padding: 13px;
-      border-radius: 14px;
+      padding: 14px;
+      border-radius: 15px;
       border: 1px solid #f472b6;
-      background: #9333ea;
+      background: linear-gradient(135deg, #7e22ce, #db2777);
       font-size: 15px;
       font-weight: 800;
+      box-shadow: 0 10px 24px rgba(219, 39, 119, 0.42);
     }
     #restartBtn:active {
-      background: #db2777;
       transform: scale(0.98);
     }
   </style>
@@ -186,8 +207,8 @@
 
   <div id="controls">
     <div class="move-pad">
-      <button id="leftBtn" class="pad-btn" type="button">◀</button>
-      <button id="rightBtn" class="pad-btn" type="button">▶</button>
+      <button id="leftBtn" class="pad-btn" type="button" aria-label="Move Left">◀</button>
+      <button id="rightBtn" class="pad-btn" type="button" aria-label="Move Right">▶</button>
     </div>
     <button id="jumpBtn" type="button">JUMP</button>
   </div>
@@ -217,31 +238,19 @@
     const finalBestEl = document.getElementById("finalBest");
     const totalEnergyEl = document.getElementById("totalEnergy");
 
-    let bestScore = 0;
-    let totalEnergy = 0;
-    try {
-      bestScore = Number(localStorage.getItem("qyona_stable_best") || 0) || 0;
-      totalEnergy = Number(localStorage.getItem("qyona_stable_energy") || 0) || 0;
-    } catch (_) {}
+    const STORAGE_BEST = "qyona_25d_best_v1";
+    const STORAGE_ENERGY = "qyona_25d_energy_v1";
 
-    bestEl.textContent = String(bestScore);
-    energyEl.textContent = String(totalEnergy);
+    let bestScore = Number(localStorage.getItem(STORAGE_BEST) || 0) || 0;
+    let totalEnergy = Number(localStorage.getItem(STORAGE_ENERGY) || 0) || 0;
 
-    let w = window.innerWidth || 360;
-    let h = window.innerHeight || 640;
-    let horizonY = Math.round(h * 0.28);
-    let bottomY = Math.round(h * 0.84);
+    bestEl.textContent = bestScore;
+    energyEl.textContent = totalEnergy;
 
-    function resize() {
-      w = Math.max(240, window.innerWidth || 360);
-      h = Math.max(320, window.innerHeight || 640);
-      canvas.width = w;
-      canvas.height = h;
-      horizonY = Math.round(h * 0.28);
-      bottomY = Math.round(h * 0.84);
-    }
-    resize();
-    window.addEventListener("resize", resize);
+    let width = 0;
+    let height = 0;
+    let horizonY = 0;
+    let bottomY = 0;
 
     const player = {
       lane: 0,
@@ -253,11 +262,12 @@
       runCycle: 0
     };
 
-    const stars = Array.from({ length: 65 }, () => ({
-      x: Math.random(),
-      y: Math.random() * 0.6,
-      r: 1 + Math.random() * 2,
-      p: Math.random() * 6.28
+    const stars = Array.from({ length: 110 }, () => ({
+      nx: Math.random(),
+      ny: Math.random() * 0.66,
+      r: 0.7 + Math.random() * 2.3,
+      twinkle: Math.random() * Math.PI * 2,
+      hueShift: Math.random() * 70
     }));
 
     const items = [];
@@ -266,185 +276,282 @@
     let alive = true;
     let score = 0;
     let runEnergy = 0;
-    let speed = 0.72;
+    let zSpeed = 0.75;
     let spawnTimer = 0.5;
-    let scroll = 0;
-    let tNow = 0;
+    let roadScroll = 0;
+    let timeSec = 0;
 
-    function roadAt(z) {
-      const cz = Math.max(0, Math.min(1, z));
-      const p = Math.pow(1 - cz, 1.35);
-      const topHalf = Math.max(54, w * 0.13);
-      const botHalf = Math.min(w * 0.45, 250);
-      const half = topHalf + (botHalf - topHalf) * p;
-      const cx = w * 0.5;
-      const y = horizonY + (bottomY - horizonY) * p;
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      horizonY = Math.round(height * 0.27);
+      bottomY = Math.round(height * 0.84);
+    }
+
+    resize();
+
+    function roadBoundsAtZ(z) {
+      const t = Math.pow(1 - z, 1.42);
+      const topHalfW = Math.max(52, width * 0.12);
+      const botHalfW = Math.min(width * 0.46, 260);
+      const halfW = topHalfW + (botHalfW - topHalfW) * t;
+      const centerX = width * 0.5;
       return {
-        left: cx - half,
-        right: cx + half,
-        width: half * 2,
-        cx,
-        y,
-        scale: 0.26 + 0.86 * p
+        left: centerX - halfW,
+        right: centerX + halfW,
+        width: halfW * 2,
+        centerX,
+        scale: 0.23 + 0.92 * t
       };
     }
 
-    function laneX(laneFloat, z) {
-      const r = roadAt(z);
-      return r.cx + laneFloat * (r.width / 3);
+    function yAtZ(z) {
+      const t = Math.pow(1 - z, 1.42);
+      return horizonY + (bottomY - horizonY) * t;
     }
 
-    function burst(x, y, color, count) {
+    function laneToX(laneFloat, z) {
+      const b = roadBoundsAtZ(z);
+      return b.centerX + laneFloat * (b.width / 3);
+    }
+
+    function spawnBurst(x, y, color, count = 16) {
       for (let i = 0; i < count; i++) {
-        const a = (Math.PI * 2 * i) / count + Math.random() * 0.3;
-        const sp = 70 + Math.random() * 160;
+        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.35;
+        const spd = 75 + Math.random() * 200;
         particles.push({
-          x, y,
-          vx: Math.cos(a) * sp,
-          vy: Math.sin(a) * sp - 40,
-          life: 0.5,
-          maxLife: 0.5,
+          x,
+          y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 55,
+          life: 0.45 + Math.random() * 0.28,
+          maxLife: 0.73,
           color,
-          r: 2.5 + Math.random() * 2.5
+          r: 2.4 + Math.random() * 3.8
         });
       }
     }
 
-    function moveLane(d) {
+    function changeLane(delta) {
       if (!alive) return;
-      player.lane = Math.max(-1, Math.min(1, player.lane + d));
+      player.lane = Math.max(-1, Math.min(1, player.lane + delta));
     }
 
-    function doJump() {
+    function jump() {
       if (!alive) return;
       if (player.jumps < player.maxJumps) {
-        player.vLift = player.jumps === 0 ? 520 : 475;
+        player.vLift = player.jumps === 0 ? 540 : 490;
         player.jumps += 1;
-        const r = roadAt(0.08);
-        burst(laneX(player.visualLane, 0.08), r.y - player.lift, "#c084fc", 8);
+        const px = laneToX(player.visualLane, 0.08);
+        const py = yAtZ(0.08) - player.lift;
+        spawnBurst(px, py, "#c084fc", 10);
       }
     }
 
-    function spawnItem() {
+    function spawnRow() {
       const lanes = [-1, 0, 1];
-      const bLane = lanes[Math.floor(Math.random() * lanes.length)];
+      const barrierLane = lanes[Math.floor(Math.random() * lanes.length)];
+      const tall = Math.random() < 0.42;
+
       items.push({
         type: "barrier",
-        lane: bLane,
+        lane: barrierLane,
         z: 1.0,
-        tall: Math.random() < 0.4,
+        tall,
         passed: false
       });
 
-      const free = lanes.filter((l) => l !== bLane);
-      const cLane = Math.random() < 0.25 ? bLane : free[Math.floor(Math.random() * free.length)];
+      const freeLanes = lanes.filter((l) => l !== barrierLane);
+      const orbLane = Math.random() < 0.25
+        ? barrierLane
+        : freeLanes[Math.floor(Math.random() * freeLanes.length)];
+      const highOrb = orbLane === barrierLane || Math.random() < 0.42;
+
       items.push({
         type: "crystal",
-        lane: cLane,
+        lane: orbLane,
         z: 0.96,
-        high: cLane === bLane || Math.random() < 0.4,
-        phase: Math.random() * 6.28,
-        got: false
+        high: highOrb,
+        phase: Math.random() * Math.PI * 2,
+        collected: false
       });
     }
 
-    function gameOver() {
-      if (!alive) return;
-      alive = false;
-      const r = roadAt(0.08);
-      burst(laneX(player.visualLane, 0.08), r.y - player.lift - 24, "#ec4899", 18);
-
-      if (score > bestScore) {
-        bestScore = score;
-        try { localStorage.setItem("qyona_stable_best", String(bestScore)); } catch (_) {}
-      }
-      try { localStorage.setItem("qyona_stable_energy", String(totalEnergy)); } catch (_) {}
-
-      bestEl.textContent = String(bestScore);
-      energyEl.textContent = String(totalEnergy);
-      finalScoreEl.textContent = String(score);
-      runEnergyEl.textContent = String(runEnergy);
-      finalBestEl.textContent = String(bestScore);
-      totalEnergyEl.textContent = String(totalEnergy);
-      modalEl.style.display = "flex";
-    }
-
-    function restart() {
+    function resetGame() {
       alive = true;
       score = 0;
       runEnergy = 0;
-      speed = 0.72;
+      zSpeed = 0.75;
       spawnTimer = 0.45;
       items.length = 0;
       particles.length = 0;
+
       player.lane = 0;
       player.visualLane = 0;
       player.lift = 0;
       player.vLift = 0;
       player.jumps = 0;
+
       scoreEl.textContent = "0";
-      energyEl.textContent = String(totalEnergy);
+      energyEl.textContent = totalEnergy;
       modalEl.style.display = "none";
     }
 
-    document.getElementById("leftBtn").addEventListener("pointerdown", (e) => { e.preventDefault(); moveLane(-1); });
-    document.getElementById("rightBtn").addEventListener("pointerdown", (e) => { e.preventDefault(); moveLane(1); });
-    document.getElementById("jumpBtn").addEventListener("pointerdown", (e) => { e.preventDefault(); doJump(); });
-    document.getElementById("restartBtn").addEventListener("pointerdown", (e) => { e.preventDefault(); restart(); });
+    function triggerGameOver() {
+      if (!alive) return;
+      alive = false;
+      const px = laneToX(player.visualLane, 0.08);
+      const py = yAtZ(0.08) - player.lift - 28;
+      spawnBurst(px, py, "#ec4899", 24);
 
-    let sx = 0, sy = 0, st = 0, tracking = false, swiped = false;
+      if (score > bestScore) {
+        bestScore = score;
+        localStorage.setItem(STORAGE_BEST, String(bestScore));
+      }
+      localStorage.setItem(STORAGE_ENERGY, String(totalEnergy));
+
+      bestEl.textContent = bestScore;
+      energyEl.textContent = totalEnergy;
+      finalScoreEl.textContent = score;
+      runEnergyEl.textContent = runEnergy;
+      finalBestEl.textContent = bestScore;
+      totalEnergyEl.textContent = totalEnergy;
+      modalEl.style.display = "flex";
+    }
+
+    window.addEventListener("resize", resize);
+
+    const leftBtn = document.getElementById("leftBtn");
+    const rightBtn = document.getElementById("rightBtn");
+    const jumpBtn = document.getElementById("jumpBtn");
+    const restartBtn = document.getElementById("restartBtn");
+
+    leftBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      leftBtn.classList.add("active");
+      changeLane(-1);
+    });
+    const releaseLeft = (e) => {
+      e.stopPropagation();
+      leftBtn.classList.remove("active");
+    };
+    leftBtn.addEventListener("pointerup", releaseLeft);
+    leftBtn.addEventListener("pointercancel", releaseLeft);
+    leftBtn.addEventListener("pointerleave", releaseLeft);
+
+    rightBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      rightBtn.classList.add("active");
+      changeLane(1);
+    });
+    const releaseRight = (e) => {
+      e.stopPropagation();
+      rightBtn.classList.remove("active");
+    };
+    rightBtn.addEventListener("pointerup", releaseRight);
+    rightBtn.addEventListener("pointercancel", releaseRight);
+    rightBtn.addEventListener("pointerleave", releaseRight);
+
+    jumpBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      jumpBtn.classList.add("active");
+      jump();
+    });
+    const releaseJump = (e) => {
+      e.stopPropagation();
+      jumpBtn.classList.remove("active");
+    };
+    jumpBtn.addEventListener("pointerup", releaseJump);
+    jumpBtn.addEventListener("pointercancel", releaseJump);
+    jumpBtn.addEventListener("pointerleave", releaseJump);
+
+    restartBtn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      resetGame();
+    });
+
+    let touchActive = false;
+    let startX = 0;
+    let startY = 0;
+    let startTime = 0;
+    let swiped = false;
+
     canvas.addEventListener("pointerdown", (e) => {
       if (!alive) return;
-      tracking = true;
+      e.preventDefault();
+      canvas.setPointerCapture(e.pointerId);
+      touchActive = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      startTime = performance.now();
       swiped = false;
-      sx = e.clientX;
-      sy = e.clientY;
-      st = performance.now();
     });
+
     canvas.addEventListener("pointermove", (e) => {
-      if (!tracking || !alive || swiped) return;
-      const dx = e.clientX - sx;
+      if (!touchActive || !alive || swiped) return;
+      e.preventDefault();
+      const dx = e.clientX - startX;
       if (Math.abs(dx) > 24) {
         swiped = true;
-        moveLane(dx > 0 ? 1 : -1);
+        changeLane(dx > 0 ? 1 : -1);
       }
     });
+
     canvas.addEventListener("pointerup", (e) => {
-      if (!tracking) return;
-      tracking = false;
-      if (alive && !swiped && performance.now() - st < 270 && Math.abs(e.clientX - sx) < 20 && Math.abs(e.clientY - sy) < 26) {
-        doJump();
+      if (!touchActive) return;
+      const dtMs = performance.now() - startTime;
+      const distX = Math.abs(e.clientX - startX);
+      const distY = Math.abs(e.clientY - startY);
+      touchActive = false;
+
+      if (alive && !swiped && dtMs < 270 && distX < 20 && distY < 26) {
+        jump();
       }
     });
-    canvas.addEventListener("pointercancel", () => { tracking = false; });
+
+    canvas.addEventListener("pointercancel", () => {
+      touchActive = false;
+    });
 
     window.addEventListener("keydown", (e) => {
-      if (e.code === "Space" || e.code === "ArrowUp") { e.preventDefault(); if (alive) doJump(); else restart(); }
-      else if (e.code === "ArrowLeft") moveLane(-1);
-      else if (e.code === "ArrowRight") moveLane(1);
+      if (e.code === "Space" || e.code === "ArrowUp" || e.key.toLowerCase() === "w") {
+        e.preventDefault();
+        if (alive) jump();
+        else resetGame();
+      } else if (e.code === "ArrowLeft" || e.key.toLowerCase() === "a") {
+        changeLane(-1);
+      } else if (e.code === "ArrowRight" || e.key.toLowerCase() === "d") {
+        changeLane(1);
+      }
     });
 
+    let lastTime = performance.now();
+
     function update(dt) {
-      tNow += dt;
+      timeSec += dt;
+
       if (!alive) {
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
           p.x += p.vx * dt;
           p.y += p.vy * dt;
-          p.vy += 400 * dt;
+          p.vy += 420 * dt;
           p.life -= dt;
           if (p.life <= 0) particles.splice(i, 1);
         }
         return;
       }
 
-      speed = Math.min(1.4, speed + dt * 0.02);
-      scroll = (scroll + speed * dt * 0.36) % 0.25;
-      player.runCycle += dt * (12 + speed * 6);
-      player.visualLane += (player.lane - player.visualLane) * Math.min(1, dt * 15);
+      zSpeed = Math.min(1.48, zSpeed + dt * 0.022);
+      roadScroll = (roadScroll + zSpeed * dt * 0.38) % 0.25;
+      player.runCycle += dt * (12.5 + zSpeed * 6.5);
+      player.visualLane += (player.lane - player.visualLane) * Math.min(1, dt * 16);
 
       if (player.lift > 0 || player.vLift !== 0) {
-        player.vLift -= 1360 * dt;
+        player.vLift -= 1400 * dt;
         player.lift += player.vLift * dt;
         if (player.lift <= 0) {
           player.lift = 0;
@@ -455,223 +562,123 @@
 
       spawnTimer -= dt;
       if (spawnTimer <= 0) {
-        spawnItem();
-        spawnTimer = Math.max(0.56, 1.05 - (speed - 0.72) * 0.5) + Math.random() * 0.2;
+        spawnRow();
+        spawnTimer = Math.max(0.54, 1.04 - (zSpeed - 0.75) * 0.55) + Math.random() * 0.22;
       }
 
-      const pr = roadAt(0.08);
-      const pBot = pr.y - player.lift;
-      const pTop = pBot - 58;
+      const playerZ = 0.08;
+      const playerBottom = yAtZ(playerZ) - player.lift;
+      const playerTop = playerBottom - 62;
 
       for (let i = items.length - 1; i >= 0; i--) {
         const it = items[i];
-        it.z -= speed * dt;
-        const r = roadAt(it.z);
+        it.z -= zSpeed * dt;
+
         const sameLane = Math.abs(it.lane - player.visualLane) < 0.36;
+        const nearPlayer = it.z <= 0.14 && it.z >= 0.01;
 
         if (it.type === "barrier") {
-          if (!it.passed && it.z < 0.04) {
+          if (!it.passed && it.z < playerZ - 0.04) {
             it.passed = true;
             score += 1;
-            scoreEl.textContent = String(score);
+            scoreEl.textContent = score;
           }
-          if (sameLane && it.z <= 0.14 && it.z >= 0.01) {
-            const bh = (it.tall ? 54 : 36) * r.scale;
-            if (pBot > r.y - bh + 6 && pTop < r.y - 4) {
-              gameOver();
+
+          if (sameLane && nearPlayer) {
+            const b = roadBoundsAtZ(it.z);
+            const bH = (it.tall ? 58 : 38) * b.scale;
+            const bBottom = yAtZ(it.z);
+            const bTop = bBottom - bH;
+
+            if (playerBottom > bTop + 6 && playerTop < bBottom - 4) {
+              triggerGameOver();
               break;
             }
           }
-        } else if (!it.got && sameLane && it.z <= 0.17 && it.z >= 0.01) {
-          const cy = r.y - (it.high ? 58 : 24) * r.scale;
-          if (Math.abs((pTop + pBot) * 0.5 - cy) < 42 * r.scale) {
-            it.got = true;
-            runEnergy += 1;
-            totalEnergy += 1;
-            score += 2;
-            energyEl.textContent = String(totalEnergy);
-            scoreEl.textContent = String(score);
-            const cx = laneX(it.lane, it.z);
-            burst(cx, cy, "#db2777", 12);
-            burst(cx, cy, "#a855f7", 7);
-            items.splice(i, 1);
-            continue;
+        } else if (it.type === "crystal") {
+          if (!it.collected && sameLane && it.z <= 0.17 && it.z >= 0.01) {
+            const b = roadBoundsAtZ(it.z);
+            const orbY = yAtZ(it.z) - (it.high ? 62 : 25) * b.scale;
+            const orbRadius = 22 * b.scale;
+            const pMidY = (playerTop + playerBottom) * 0.5;
+
+            if (Math.abs(pMidY - orbY) < orbRadius + 28) {
+              it.collected = true;
+              runEnergy += 1;
+              totalEnergy += 1;
+              score += 2;
+              energyEl.textContent = totalEnergy;
+              scoreEl.textContent = score;
+              const cx = laneToX(it.lane, it.z);
+              spawnBurst(cx, orbY, "#db2777", 15);
+              spawnBurst(cx, orbY, "#a855f7", 9);
+              items.splice(i, 1);
+              continue;
+            }
           }
         }
 
-        if (it.z < -0.06) items.splice(i, 1);
+        if (it.z < -0.06) {
+          items.splice(i, 1);
+        }
       }
 
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx * dt;
         p.y += p.vy * dt;
-        p.vy += 400 * dt;
+        p.vy += 420 * dt;
         p.life -= dt;
         if (p.life <= 0) particles.splice(i, 1);
       }
     }
 
-    function draw() {
-      ctx.fillStyle = "#08031a";
-      ctx.fillRect(0, 0, w, h);
+    function drawCosmos25D() {
+      const skyGrad = ctx.createLinearGradient(0, 0, width, horizonY + 50);
+      skyGrad.addColorStop(0, "#040110");
+      skyGrad.addColorStop(0.45, "#1c083d");
+      skyGrad.addColorStop(0.82, "#3a0c58");
+      skyGrad.addColorStop(1, "#12062a");
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, width, bottomY + 50);
 
-      ctx.fillStyle = "rgba(147, 51, 234, 0.2)";
+      // Переливающиеся космические туманности
+      const n1x = width * (0.25 + Math.sin(timeSec * 0.35) * 0.08);
+      const n1y = horizonY * (0.52 + Math.cos(timeSec * 0.28) * 0.12);
+      const n1 = ctx.createRadialGradient(n1x, n1y, 12, n1x, n1y, Math.max(140, width * 0.38));
+      n1.addColorStop(0, "rgba(217, 70, 239, 0.36)");
+      n1.addColorStop(0.55, "rgba(124, 58, 237, 0.18)");
+      n1.addColorStop(1, "rgba(124, 58, 237, 0)");
+      ctx.fillStyle = n1;
+      ctx.fillRect(0, 0, width, horizonY + 40);
+
+      const n2x = width * (0.76 + Math.cos(timeSec * 0.3) * 0.08);
+      const n2y = horizonY * (0.44 + Math.sin(timeSec * 0.38) * 0.1);
+      const n2 = ctx.createRadialGradient(n2x, n2y, 10, n2x, n2y, Math.max(120, width * 0.32));
+      n2.addColorStop(0, "rgba(236, 72, 153, 0.3)");
+      n2.addColorStop(0.6, "rgba(56, 189, 248, 0.12)");
+      n2.addColorStop(1, "rgba(56, 189, 248, 0)");
+      ctx.fillStyle = n2;
+      ctx.fillRect(0, 0, width, horizonY + 40);
+
+      // Кольцевая планета на горизонте
+      const px = width * 0.72 + Math.sin(timeSec * 0.4) * 6;
+      const py = horizonY * 0.54;
+      const pr = Math.max(20, Math.min(38, width * 0.07));
+      const pGrad = ctx.createLinearGradient(px - pr, py - pr, px + pr, py + pr);
+      pGrad.addColorStop(0, "#c084fc");
+      pGrad.addColorStop(0.55, "#6d28d9");
+      pGrad.addColorStop(1, "#1e1b4b");
+      ctx.fillStyle = pGrad;
       ctx.beginPath();
-      ctx.arc(w * (0.28 + Math.sin(tNow * 0.4) * 0.05), horizonY * 0.55, Math.max(70, w * 0.22), 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "rgba(219, 39, 119, 0.18)";
-      ctx.beginPath();
-      ctx.arc(w * (0.76 + Math.cos(tNow * 0.35) * 0.05), horizonY * 0.45, Math.max(60, w * 0.18), 0, Math.PI * 2);
-      ctx.fill();
-
-      for (const s of stars) {
-        const a = 0.4 + 0.6 * Math.sin(tNow * 3 + s.p);
-        ctx.fillStyle = `rgba(240, 220, 255, ${a.toFixed(2)})`;
-        ctx.beginPath();
-        ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      const topR = roadAt(1);
-      const botR = roadAt(0);
-
-      ctx.fillStyle = "#14082e";
-      ctx.beginPath();
-      ctx.moveTo(topR.left, topR.y);
-      ctx.lineTo(topR.right, topR.y);
-      ctx.lineTo(botR.right, botR.y);
-      ctx.lineTo(botR.left, botR.y);
-      ctx.closePath();
-      ctx.fill();
-
-      for (const off of [-1.5, -0.5, 0.5, 1.5]) {
-        const edge = Math.abs(off) === 1.5;
-        ctx.strokeStyle = edge ? "#e879f9" : "rgba(192, 132, 252, 0.38)";
-        ctx.lineWidth = edge ? 3 : 2;
-        ctx.beginPath();
-        ctx.moveTo(topR.cx + off * (topR.width / 3), topR.y);
-        ctx.lineTo(botR.cx + off * (botR.width / 3), botR.y);
-        ctx.stroke();
-      }
-
-      for (let k = 0; k < 6; k++) {
-        const z = ((k * 0.18 + scroll) % 1.0);
-        if (z < 0.03) continue;
-        const r = roadAt(z);
-        ctx.strokeStyle = "rgba(216, 180, 254, 0.25)";
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(r.left, r.y);
-        ctx.lineTo(r.right, r.y);
-        ctx.stroke();
-      }
-
-      ctx.fillStyle = "#060212";
-      ctx.fillRect(0, bottomY, w, h - bottomY);
-
-      const sorted = [...items].sort((a, b) => b.z - a.z);
-      for (const it of sorted) {
-        const r = roadAt(it.z);
-        const x = laneX(it.lane, it.z);
-        if (it.type === "barrier") {
-          const bw = 44 * r.scale;
-          const bh = (it.tall ? 54 : 36) * r.scale;
-          ctx.fillStyle = "#e11d48";
-          ctx.fillRect(x - bw * 0.5, r.y - bh, bw, bh);
-          ctx.strokeStyle = "#fda4af";
-          ctx.lineWidth = Math.max(1.5, 2 * r.scale);
-          ctx.strokeRect(x - bw * 0.5, r.y - bh, bw, bh);
-          ctx.fillStyle = "#fde047";
-          ctx.fillRect(x - bw * 0.35, r.y - bh + 5 * r.scale, bw * 0.7, 5 * r.scale);
-        } else if (!it.got) {
-          const bob = Math.sin(tNow * 5 + it.phase) * 4.5 * r.scale;
-          const cy = r.y - (it.high ? 58 : 24) * r.scale + bob;
-          const cr = 16 * r.scale;
-          ctx.fillStyle = "rgba(219, 39, 119, 0.34)";
-          ctx.beginPath();
-          ctx.arc(x, cy, cr * 1.9, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = "#9333ea";
-          ctx.strokeStyle = "#f472b6";
-          ctx.lineWidth = Math.max(1.5, 2 * r.scale);
-          ctx.beginPath();
-          ctx.moveTo(x, cy - cr * 1.2);
-          ctx.lineTo(x + cr * 0.85, cy);
-          ctx.lineTo(x, cy + cr * 1.2);
-          ctx.lineTo(x - cr * 0.85, cy);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-        }
-      }
-
-      const pr = roadAt(0.08);
-      const px = laneX(player.visualLane, 0.08);
-      const stride = Math.sin(player.runCycle);
-      const py = pr.y - player.lift - (player.lift > 0 ? 0 : Math.abs(stride) * 3.5 * pr.scale);
-      const s = pr.scale * 1.2;
-
-      ctx.fillStyle = "rgba(4, 1, 14, 0.65)";
-      ctx.beginPath();
-      ctx.ellipse(px, pr.y + 2, 22 * s, 7 * s, 0, 0, Math.PI * 2);
+      ctx.arc(px, py, pr, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.save();
-      ctx.translate(px + (player.lane - player.visualLane) * 4 * s, py);
-      ctx.rotate((player.lane - player.visualLane) * 0.18);
-
-      ctx.fillStyle = "#6b21a8";
+      ctx.translate(px, py);
+      ctx.rotate(-0.24);
+      ctx.strokeStyle = "rgba(244, 114, 182, 0.55)";
+      ctx.lineWidth = 2.2;
       ctx.beginPath();
-      ctx.moveTo(-14 * s, -35 * s);
-      ctx.lineTo(14 * s, -35 * s);
-      ctx.lineTo(22 * s, -7 * s + stride * 3 * s);
-      ctx.lineTo(-22 * s, -7 * s - stride * 3 * s);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.strokeStyle = "#09090b";
-      ctx.lineWidth = 7 * s;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(-8 * s, -15 * s);
-      ctx.lineTo(-8 * s + stride * 4 * s, -2 * s - Math.max(0, stride) * 5 * s);
-      ctx.moveTo(8 * s, -15 * s);
-      ctx.lineTo(8 * s - stride * 4 * s, -2 * s - Math.max(0, -stride) * 5 * s);
-      ctx.stroke();
-
-      ctx.fillStyle = "#0e0e14";
-      ctx.strokeStyle = "#a855f7";
-      ctx.lineWidth = 1.8 * s;
-      ctx.fillRect(-15 * s, -34 * s, 30 * s, 21 * s);
-      ctx.strokeRect(-15 * s, -34 * s, 30 * s, 21 * s);
-
-      ctx.fillStyle = "#d8b4fe";
-      ctx.font = `900 ${Math.round(13 * s)}px sans-serif`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("Q", 0, -23.5 * s);
-
-      ctx.fillStyle = "#9333ea";
-      ctx.beginPath();
-      ctx.arc(0, -46 * s, 13.5 * s, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = "#d8b4fe";
-      ctx.lineWidth = 2.2 * s;
-      ctx.beginPath();
-      ctx.moveTo(-7 * s, -57 * s);
-      ctx.lineTo(-13 * s, -69 * s);
-      ctx.moveTo(7 * s, -57 * s);
-      ctx.lineTo(13 * s, -69 * s);
-      ctx.stroke();
-
-      ctx.fillStyle = "#f472b6";
-      ctx.beginPath();
-      ctx.arc(-13 * s, -69 * s, 3.2 * s, 0, Math.PI * 2);
-      ctx.arc(13 * s, -69 * s, 3.2 * s, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.restore();
+      ctx.ellipse(0, 0, pr * 1.68, pr * 0.38, 0, 0, Math.PI * 2);
+      ctx.stroke
