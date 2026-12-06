@@ -91,6 +91,10 @@
       font-size: 20px;
       font-weight: 800;
     }
+    .pad-btn:active {
+      background: #7e22ce;
+      transform: scale(0.95);
+    }
     #jumpBtn {
       pointer-events: auto;
       min-width: 126px;
@@ -101,6 +105,10 @@
       background: #9333ea;
       font-size: 15px;
       font-weight: 800;
+    }
+    #jumpBtn:active {
+      background: #db2777;
+      transform: scale(0.96);
     }
     #hint {
       position: fixed;
@@ -155,6 +163,10 @@
       font-size: 15px;
       font-weight: 800;
     }
+    #restartBtn:active {
+      background: #db2777;
+      transform: scale(0.98);
+    }
   </style>
 </head>
 <body>
@@ -208,8 +220,8 @@
     let bestScore = 0;
     let totalEnergy = 0;
     try {
-      bestScore = Number(localStorage.getItem("qyona_2d_best") || 0) || 0;
-      totalEnergy = Number(localStorage.getItem("qyona_2d_energy") || 0) || 0;
+      bestScore = Number(localStorage.getItem("qyona_stable_best") || 0) || 0;
+      totalEnergy = Number(localStorage.getItem("qyona_stable_energy") || 0) || 0;
     } catch (_) {}
 
     bestEl.textContent = String(bestScore);
@@ -344,9 +356,9 @@
 
       if (score > bestScore) {
         bestScore = score;
-        try { localStorage.setItem("qyona_2d_best", String(bestScore)); } catch (_) {}
+        try { localStorage.setItem("qyona_stable_best", String(bestScore)); } catch (_) {}
       }
-      try { localStorage.setItem("qyona_2d_energy", String(totalEnergy)); } catch (_) {}
+      try { localStorage.setItem("qyona_stable_energy", String(totalEnergy)); } catch (_) {}
 
       bestEl.textContent = String(bestScore);
       energyEl.textContent = String(totalEnergy);
@@ -596,7 +608,6 @@
         }
       }
 
-      // Персонаж QYONA
       const pr = roadAt(0.08);
       const px = laneX(player.visualLane, 0.08);
       const stride = Math.sin(player.runCycle);
@@ -664,12 +675,3 @@
       ctx.fill();
 
       ctx.restore();
-
-      for (const p of particles) {
-        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlph
